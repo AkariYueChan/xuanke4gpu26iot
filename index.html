@@ -673,6 +673,10 @@
     color:#214f93;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;cursor:default;
   }
   .edit-panel .target-summary-help{margin:8px 0 0;}
+  .target-help-details{margin-top:3px;font-size:12.5px;color:var(--muted);}
+  .target-help-details summary{width:fit-content;padding:4px 0;color:#354f72;cursor:pointer;}
+  .target-help-details summary:focus-visible{outline:2px solid #427bcc;outline-offset:2px;border-radius:3px;}
+  .target-help-details ul{margin:2px 0 0;padding-inline-start:1.5em;line-height:1.6;}
   .course-options{border:0;margin:0;padding:0;min-width:0;}
   .course-options legend{font-size:12px;color:var(--muted);padding:0;margin-bottom:8px;}
   .choice-list{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;min-height:40px;}
@@ -684,7 +688,10 @@
   .course-tags .course-glass-input > span:first-of-type{margin-inline-end:7px;color:#536681;font-weight:600;}
   .course-tag-list{display:flex;gap:5px;flex-wrap:wrap;}
   .course-tag-list:empty{display:none;}
-  .course-tag-list button{max-width:100%;font-family:inherit;white-space:normal;overflow-wrap:anywhere;cursor:pointer;}
+  .course-tag-list button{
+    max-width:100%;min-height:32px;padding:4px 9px;border-width:2px;border-radius:7px;
+    font-family:inherit;font-size:13px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;
+  }
   .course-tag-list button::after{content:"×";margin-inline-start:.35em;}
   .course-tag-list button:focus-visible{outline:2px solid #427bcc;outline-offset:2px;}
   .c-meta.multi-tags{flex-wrap:wrap;}
@@ -1102,7 +1109,15 @@
       <label>总学分（自动合计）<input id="target-total" type="text" readonly="" aria-describedby="target-summary-help"></label>
       <label>选修学分要求（自动合计）<input id="target-elective" type="text" readonly="" aria-describedby="target-summary-help"></label>
     </div>
-    <p id="target-summary-help" class="target-summary-help">目标学分须为 0–100000，以 0.5 为步长（如 0、0.5、1、1.5），课程卡片的小数学分按实际值累加。总学分 = 四项目标之和；选修学分要求 = 公共选修 + 专业选修。点击“应用目标”后生效，已选选修学分不足时不能生成选课表。</p>
+    <p id="target-summary-help" class="target-summary-help">每项目标可填 0–100000 分，步长为 0.5 分。点击「应用目标」后生效。</p>
+    <details class="target-help-details">
+      <summary>学分说明</summary>
+      <ul>
+        <li>目标可填 0、0.5、1、1.5 等数值。课程本身的小数学分按实际值累加。</li>
+        <li>总学分目标是四项目标之和。选修学分要求是公共选修与专业选修目标之和。</li>
+        <li>生成选课表前，已选课程须满足各项已设目标，包括选修学分要求。</li>
+      </ul>
+    </details>
     <div class="edit-actions"><span id="target-apply-mount"><button class="gen-btn" id="target-apply" type="submit">应用目标</button></span><span id="target-status" class="edit-status" role="status"></span></div></form>
   </section>
   <div class="topbar">
