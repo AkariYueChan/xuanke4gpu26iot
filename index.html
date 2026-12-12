@@ -1753,6 +1753,107 @@
   .pool-filter:focus-visible{outline:2px solid #2563eb;outline-offset:3px;}
   @media(prefers-reduced-motion:reduce){.pool-filter,.pool-filter::after{transition:none;}}
   @media(max-width:650px){.pool-filter,#btn-filter-reset{min-height:40px;font-size:13px;}}
+  /* 标题栏右上角留给重置，关键词按钮在工具栏里独立开关。 */
+  .pool-head{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"heading count reset";align-items:center;
+  }
+  #title-pool{grid-area:heading;}
+  #pool-count{grid-area:count;min-width:0;line-height:1.6;overflow-wrap:anywhere;}
+  #btn-filter-reset{grid-area:reset;white-space:nowrap;justify-self:end;}
+  #btn-filter-custom,#keyword-create{
+    position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+    appearance:none;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 2px 5px #22589821,inset 0 1px 2px #fff9,inset 0 -1px 2px #285daa26;
+  }
+  #btn-filter-custom{
+    margin-inline-start:auto;gap:6px;padding:6px 15px;min-height:34px;--glass-tint:#afd8ff;
+    border:1px solid #badbff;background:#dbeeff;color:#104c9d;font-size:13px;font-weight:600;
+  }
+  #btn-filter-custom:focus-visible{outline:2px solid #2563eb;outline-offset:3px;}
+  #btn-filter-custom svg,#keyword-create svg{pointer-events:none;flex:none;}
+  #custom-filter-list,#keyword-drafts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;}
+  #custom-filter-list{flex:1 0 100%;width:100%;}
+  #custom-filter-list:empty,.keyword-selection[hidden],#keyword-error[hidden]{display:none;}
+  #custom-filter-list button{max-width:100%;min-width:0;line-height:1.35;}
+  #custom-filter-list span,.keyword-switch span{min-width:0;overflow-wrap:anywhere;text-align:left;unicode-bidi:plaintext;}
+  #custom-filter-list button[aria-pressed=true]{background:#225eb4;border-color:#18519f;color:white;}
+  #custom-filter-list button[data-mode=exclude][aria-pressed=true]{background:#354154;border-color:#253042;}
+  #custom-filter-form{padding:22px 15px 15px;border-radius:32px;width:min(414px,100%);overflow:hidden;}
+  #custom-filter-form h2{flex:none;font-size:19px;line-height:25px;font-weight:700;}
+  #custom-filter-help{flex:none;margin:6px 8px 4px;font-size:13px;color:#48586d;line-height:1.55;}
+  #custom-filter-form .ce-body{padding:10px 10px 4px;gap:12px;overflow-x:hidden;}
+  #custom-filter-form .dialog-actions{margin-top:13px;}
+  #custom-filter-form .ce-segment{position:relative;isolation:isolate;}
+  #custom-filter-form .ce-segment::before{
+    content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:13px;z-index:-1;
+    background:linear-gradient(160deg,#fff,#ffffffda);box-shadow:0 1px 4px #10294c22,0 0 0 .5px #4e6b8c10,inset 0 1px 1px #fff;
+  }
+  #custom-filter-form .ce-segment[data-mode=exclude]::before{transform:translateX(100%);}
+  #custom-filter-form .ce-segment input:checked+span{background:transparent;box-shadow:none;}
+  .keyword-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;}
+  #filter-keyword{min-height:44px;}
+  #keyword-create{gap:3px;min-height:42px;padding:0 15px 0 12px;font-size:14px;font-weight:650;
+    border:1px solid #1457bd;background:#1969d8;color:#fff;}
+  #keyword-create:disabled{opacity:.5;cursor:default;}
+  #keyword-error{margin:-4px 3px 0;font-size:12.5px;color:#a71931;line-height:1.4;}
+  .keyword-heading,.keyword-preview{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;}
+  .keyword-heading{font-size:13px;color:#34455c;margin:2px 3px 9px;}
+  .keyword-heading span,#keyword-preview-note{font-size:12px;color:#506079;}
+  .keyword-item{
+    display:inline-flex;align-items:stretch;min-width:0;max-width:100%;background:#ffffffa8;color:#465571;
+    border-radius:21px;box-shadow:inset 0 1px 2px #fff,0 1px 3px #294e7d18,inset 0 0 0 1px #23466c14;
+  }
+  .keyword-item[data-enabled=true]{background:#d6e9ffda;color:#124c9e;box-shadow:inset 0 1px 2px #fff,inset 0 0 0 1px #2672da42,0 1px 3px #294e7d14;}
+  .keyword-item[data-mode=exclude][data-enabled=true]{background:#e1e6ef;color:#29364c;box-shadow:inset 0 1px 2px #fff,inset 0 0 0 1px #536c943a;}
+  .keyword-item button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:550;
+    border:0;background:transparent;color:inherit;min-width:0;min-height:38px;border-radius:20px;}
+  .keyword-switch{padding:7px 4px 7px 12px;}
+  .keyword-switch::before{content:"";width:13px;height:13px;box-sizing:border-box;border-radius:50%;border:1.5px solid currentColor;flex:none;}
+  .keyword-switch[aria-pressed=true]::before{background:radial-gradient(circle,currentColor 0 3px,transparent 3.5px);}
+  .keyword-item .keyword-remove{flex:none;width:35px;font-size:18px;line-height:1;font-weight:400;padding:0 2px 1px 0;}
+  .keyword-item button:active{background:#113e7914;}
+  .keyword-preview{font-size:13px;line-height:1.5;color:#164779;margin:1px 3px 0;font-weight:550;}
+  #keyword-preview-note{font-weight:400;}
+  #keyword-preview-note:empty{display:none;}
+  @media(hover:hover){.keyword-remove:hover{color:#bc2344;background:#fff7;}}
+  @media(prefers-reduced-motion:no-preference){
+    #custom-filter-form .ce-segment::before{transition:transform .38s cubic-bezier(.23,1.32,.32,1);}
+    .keyword-item,#keyword-create{transition:background-color .18s,color .18s,opacity .2s;}
+    #btn-filter-custom:not([data-glass-ready]):active,#keyword-create:enabled:not([data-glass-ready]):active{transform:scale(.96);}
+  }
+  @media(max-width:650px){
+    .pool-head{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading reset" "count count";row-gap:4px;}
+    #btn-filter-custom{min-height:40px;}
+    .keyword-item button{min-height:42px;}
+  }
+  @media(max-width:450px){
+    .pool-tools{gap:7px;}
+    .pool-tools>.pool-filter,#btn-filter-custom{padding-inline:8px;font-size:12.5px;gap:4px;}
+    .pool-tools>.pool-filter::before{width:12px;height:12px;flex-basis:12px;}
+    .pool-tools>.pool-filter{flex:1 0 auto;}
+    #btn-filter-custom{flex:1 0 100%;}
+  }
+  @media(max-width:384px){
+    #custom-filter-form{padding:18px 11px 12px;border-radius:27px;}
+    #keyword-create{padding-inline:9px;}
+    #custom-filter-form .ce-body{padding-inline:7px;}
+    #filter-keyword{padding-inline:10px;}
+    #filter-keyword::placeholder{font-size:13px;}
+  }
+  @media(max-height:460px){
+    #custom-filter-form{padding:12px;border-radius:24px;}
+    #custom-filter-form .dialog-actions{margin-top:6px;}
+    #custom-filter-form .dialog-actions button{min-height:40px;}
+    #custom-filter-form .ce-body{gap:9px;padding-block:6px;}
+  }
+  @media(max-height:340px){
+    #custom-filter-help{display:none;}
+    #custom-filter-form{overflow-y:auto;overflow-x:hidden;}
+    #custom-filter-form .ce-body{min-height:116px;}
+  }
+
   /* 手机仍按类别分行，同一类别的必修与选修并排。 */
   @media(max-width:540px){
     .edit-panel[aria-labelledby="target-title"]{padding-inline:11px;}
@@ -2083,6 +2184,7 @@
     <div class="pool-head">
       <h2 id="title-pool">选课池</h2>
       <span class="count" id="pool-count">0 门课程</span>
+      <button class="pool-reset-glass" data-glass-host="" id="btn-filter-reset" type="button" title="关闭所有筛选，保留自定义筛选器" aria-controls="pool-body">重置筛选</button>
     </div>
     <p class="pool-desc">已按学期先后排列；<b>点击或拖拽卡片即可选课</b>，跨学期的课程拆成多张卡。</p>
     <div class="course-search" data-glass-host="">
@@ -2094,7 +2196,11 @@
     <div class="pool-tools">
       <button class="pool-filter" type="button" id="btn-exclude-en" aria-pressed="false" data-glass-host="" title="开启后不显示名称含「全英文」的选修课，已选中的会一并退课（必修课不受影响）">排除全英文授课</button>
       <button class="pool-filter" type="button" id="btn-exclude-com" aria-pressed="false" data-glass-host="" title="开启后不显示名称含「企业」的选修课，已选中的会一并退课（必修课不受影响）">排除企业课程</button>
-      <button class="pool-reset-glass" data-glass-host="" id="btn-filter-reset" type="button" title="把上面两个筛选器都恢复为关闭状态">重置筛选</button>
+      <button id="btn-filter-custom" type="button" data-glass-host="" data-glass-isolated="" aria-haspopup="dialog" aria-controls="custom-filter-dialog" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+        自定义筛选
+      </button>
+      <div id="custom-filter-list" role="group" aria-label="自定义筛选器"></div>
     </div>
     <div class="pool-body" id="pool-body"></div>
   </section>
@@ -2330,6 +2436,41 @@
         <button type="button" id="search-major-apply" class="dialog-primary">查看结果</button>
       </div>
     </div>
+  </div>
+</dialog>
+
+<dialog class="planner-dialog" id="custom-filter-dialog" aria-labelledby="custom-filter-title" aria-describedby="custom-filter-help" data-glass-skip="">
+  <div class="dialog-dim" aria-hidden="true"></div>
+  <div class="dialog-stage">
+    <form class="dialog-pane" id="custom-filter-form" novalidate autocomplete="off">
+      <h2 id="custom-filter-title">自定义筛选器</h2>
+      <p id="custom-filter-help">按课名或标签筛选选修课，不影响已选课程。</p>
+      <div class="ce-body">
+        <div class="ce-segment" role="radiogroup" aria-label="筛选方式">
+          <label><input type="radio" name="keyword-mode" value="include" checked><span>只看</span></label>
+          <label><input type="radio" name="keyword-mode" value="exclude"><span>排除</span></label>
+        </div>
+        <div class="keyword-entry">
+          <input class="ce-input" type="text" id="filter-keyword" placeholder="关键词，如「设计」" aria-label="筛选关键词" aria-describedby="keyword-error" autofocus enterkeyhint="done" spellcheck="false">
+          <button type="button" id="keyword-create" data-glass-host="" data-glass-isolated="" aria-label="创建筛选器">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>创建
+          </button>
+        </div>
+        <p id="keyword-error" role="alert" hidden></p>
+        <div class="keyword-selection" hidden>
+          <div class="keyword-heading"><strong>我的筛选器</strong><span>点按切换开关</span></div>
+          <div id="keyword-drafts" role="group" aria-label="待应用的筛选器"></div>
+        </div>
+        <div class="keyword-preview" role="status" aria-live="polite" aria-atomic="true">
+          <span id="keyword-preview-count"></span>
+          <span id="keyword-preview-note"></span>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="custom-filter-cancel" data-cancel data-glass-host="" data-glass-isolated="">放弃</button>
+        <button type="submit" class="dialog-primary" id="custom-filter-apply">应用</button>
+      </div>
+    </form>
   </div>
 </dialog>
 
@@ -4008,7 +4149,7 @@ void main() {
   col = ( fg + ( mix( vec4( ( base.xyz * vec3( keep ) ), ( base.w + ( ( 1.0 - base.w ) * ( 1.0 - keep ) ) ) ), vec4( clamp( glass, vec3( 0.0 ), vec3( 1.0 ) ), 1.0 ), mask ) * vec4( ( 1.0 - fg.w ) ) ) );
   outColor = max( vec4( col.xyz, col.w ), 0.0 );
 }
-`,nE=["uSize","uUnit","uCenter","uStretch","uHalf","uRadius","uBevel","uRefract","uShift","uMag","uDisp","uBlurC","uBlurE","uBlurShift","uSurface","uTopRefl","uFrostCenter","uFrostEdge","uFrost","uInner","uLightDir","uLightMix","uDevicePx","uRim","uCaustic","uLight","uLensOn","uFgHide","uShSoft","uShOff","uShOp"];oE=null});var WA={};Kd(WA,{mount:()=>VA,mountFloatingGlass:()=>QA,mountBadge:()=>pE,mountCreditLens:()=>TE,mountGlassInput:()=>Xd,mountHeaderGlass:()=>jA,followGlass:()=>w2,mountIslandGlass:()=>KA,mountManualCourse:()=>xE,mountPdfExport:()=>bE,mountPoolControls:()=>wE,mountResetGlass:()=>YA,mountRulesToggle:()=>vE,mountScheduleGlass:()=>PA,mountSearchGlass:()=>mE,mountTargetApply:()=>gE,mountTermPicker:()=>yE});var Es=He(En()),oi=He(jf()),Yd=He(uc());var nn=He(En());var n3=["TopLeft","TopRight","BottomRight","BottomLeft"];function a3(e,t,n){let a=e.borderTopLeftRadius;return!a.includes("%")&&!a.includes(" ")&&a===e.borderTopRightRadius&&a===e.borderBottomRightRadius&&a===e.borderBottomLeftRadius?Math.min(parseFloat(a)||0,t/2,n/2):n3.map(l=>{let[o="0",r=o]=e[`border${l}Radius`].split(" ");return{x:Math.max(0,Kr(o,t)),y:Math.max(0,Kr(r,n))}})}var a2=e=>typeof e=="number"?e>0:e.some(t=>t.x>0&&t.y>0),l3=(e,t)=>typeof e=="number"?Math.max(0,e-t):e.map(n=>({x:Math.max(0,n.x-t),y:Math.max(0,n.y-t)})),Cu=e=>!!e&&e!=="transparent"&&!/rgba\(.*,\s*0\)$/.test(e)&&!/\/\s*0\)$/.test(e);function Co(e,t){let n=[],a=0,l=0;for(let o=0;o<e.length;o++){let r=e[o];r==="("?a++:r===")"?a--:r===t&&a===0&&(n.push(e.slice(l,o)),l=o+1)}return n.push(e.slice(l)),n.map(o=>o.trim()).filter(Boolean)}var Kr=(e,t)=>e.endsWith("%")?t*parseFloat(e)/100:parseFloat(e)||0;function os(e,t){if(!e)return t/2;let n=/^calc\(([-\d.]+)% ([+-]) ([\d.]+)px\)$/.exec(e);return n?t*Number(n[1])/100+(n[2]==="-"?-1:1)*Number(n[3]):/^-?[\d.]/.test(e)?Kr(e,t):e==="left"||e==="top"?0:e==="right"||e==="bottom"?t:t/2}function ep(e,t,n){let[a,l,o,r]=Co(e," ");return r?[a==="right"?t-os(l,t):os(l,t),o==="bottom"?n-os(r,n):os(r,n)]:((a==="top"||a==="bottom"||l==="left"||l==="right")&&([a,l]=[l,a]),[os(a,t),os(l,n)])}var Wx=new WeakMap;function is(e,t=""){let n=Wx.get(e);if(n&&n.key===t)return n.ok;let a=!1;try{let l=document.createElement("canvas");l.width=l.height=1;let o=l.getContext("2d",{willReadFrequently:!0});o&&(o.drawImage(e,0,0,1,1),o.getImageData(0,0,1,1),a=!0)}catch{}return Wx.set(e,{key:t,ok:a}),a}var I0=new WeakMap;function tp(e,t){if(e.complete)return e.naturalWidth>0;if(!t)return!1;let n=I0.get(e);if(!n){let a=n=new Set;I0.set(e,a),e.addEventListener("load",()=>{I0.delete(e),a.forEach(l=>l())},{once:!0})}return n.add(t),!1}var o3=e=>{try{let t=new URL(e,location.href);return t.protocol==="data:"||t.protocol==="blob:"||t.origin===location.origin}catch{return!1}},Kf=new Map;function l2(e){let t=Kf.get(e);return t||(Kf.size>200&&Kf.clear(),t=new Image,o3(e)||(t.crossOrigin="anonymous"),t.decoding="async",t.src=e,Kf.set(e,t)),t}function Zx(e,t,n,a,l,o,r){let i=r.objectFit,s=l.w,u=l.h;if(i!=="fill"){let m=Math.min(l.w/n,l.h/a),x=i==="cover"?Math.max(l.w/n,l.h/a):i==="none"?1:i==="scale-down"?Math.min(1,m):m;s=n*x,u=a*x}let[f,d]=ep(r.objectPosition,l.w-s,l.h-u),c=a2(o)||s>l.w+.5||u>l.h+.5;c&&(e.save(),e.beginPath(),e.roundRect(l.x,l.y,l.w,l.h,o),e.clip()),e.drawImage(t,l.x+f,l.y+d,s,u),c&&e.restore()}var Ix=new WeakMap,$x=!1;function r3(e,t,n,a,l,o){if($x)return;let r=`${n}|${o}|${Math.round(a.w)}x${Math.round(a.h)}`,i=Ix.get(t);if(!i||i.key!==r){let s=t.cloneNode(!0),u=[t,...t.querySelectorAll("*")],f=[s,...s.querySelectorAll("*")];u.forEach((c,m)=>{let x=getComputedStyle(c),S=f[m];S.removeAttribute("class"),S.style.fill=x.fill,S.style.stroke=x.stroke,S.style.animation="none"}),s.setAttribute("xmlns","http://www.w3.org/2000/svg"),s.setAttribute("width",String(a.w)),s.setAttribute("height",String(a.h)),s.style.color=n;let d=new Image;d.src=`data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(s))}`,i={key:r,image:d},Ix.set(t,i)}tp(i.image,l)&&(is(i.image)?e.drawImage(i.image,a.x,a.y,a.w,a.h):$x=!0)}function Jx(e,t){let n=[];for(let a of e){let l=Co(a," "),o=[];for(;l.length&&/^-?[\d.]+(%|px)$/.test(l[l.length-1]);)o.unshift(l.pop());if(!l.length)continue;let r=l.join(" ").replace(/currentcolor/gi,t);o.length||n.push({color:r,at:null,px:!1});for(let i of o)n.push({color:r,at:parseFloat(i),px:i.endsWith("px")})}return n.length>1?n:null}function o2(e,t){let n=/^url\((['"]?)(.*)\1\)$/.exec(e);if(n)return{kind:"url",src:n[2]};let a=/^(repeating-)?(linear|radial)-gradient\(([\s\S]*)\)$/.exec(e);if(!a)return null;let l=!!a[1],o=Co(a[3],","),r=o[0]??"",i=r.replace(/\bin\s+[\w-]+(\s+\w+\s+hue)?/i,"").trim(),s=i===""&&r!=="";if(a[2]==="linear"){let x=Math.PI,S="",R=s;if(/^to\s/.test(i)){let h=/top/.test(i)?"t":/bottom/.test(i)?"b":"",g=/left/.test(i)?"l":/right/.test(i)?"r":"";h&&g?S=h+g:x={t:0,r:Math.PI/2,b:Math.PI,l:Math.PI*1.5}[h||g]??Math.PI,R=!0}else if(/^-?[\d.]+(deg|grad|rad|turn)$/.test(i)){let h=parseFloat(i);x=i.endsWith("turn")?h*Math.PI*2:i.endsWith("grad")?h*Math.PI/200:i.endsWith("rad")?h:h*Math.PI/180,R=!0}let v=Jx(R?o.slice(1):o,t);return v&&{kind:"linear",repeating:l,stops:v,angle:x,corner:S}}let u=s||/^(circle|ellipse|closest-|farthest-|at\s|-?[\d.]+(px|%))/.test(i),[f="",d="center"]=u?i.split(/\s*\bat\s+/):[],c=f.match(/-?[\d.]+(px|%)/g)??[],m=Jx(u?o.slice(1):o,t);return m&&{kind:"radial",repeating:l,stops:m,circle:/circle/.test(f)||c.length===1,extent:/(closest|farthest)-(side|corner)/.exec(f)?.[0]??"farthest-corner",size:c,at:d}}var Qf=new Map;function i3(e){let t=e.backgroundImage,n=/currentcolor/i.test(t)?`${t}|${e.color}`:t,a=Qf.get(n);return a||(Qf.size>300&&Qf.clear(),a=Co(t,",").map(l=>o2(l,e.color)),Qf.set(n,a)),a}function e2(e){let t=/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/.exec(e);if(t)return`rgba(${t[1]}, ${t[2]}, ${t[3]}, 0)`;let n=/^([a-z-]+\([^/)]+?)\s*(\/[^)]*)?\)$/.exec(e);return n?`${n[1]} / 0)`:e}function t2(e,t,n,a=1){let l=e.map(f=>f.at===null?null:f.px?f.at/Math.max(t,1e-6):f.at/100);l[0]===null&&(l[0]=0),l[l.length-1]===null&&(l[l.length-1]=1);for(let f=1;f<l.length;f++){if(l[f]===null){let d=f;for(;l[d]===null;)d++;let c=l[f-1],m=Math.max(l[d],c);for(let x=f;x<d;x++)l[x]=c+(m-c)*(x-f+1)/(d-f+1)}l[f]=Math.max(l[f],l[f-1])}let o=[];e.forEach((f,d)=>{let c=l[d],m=e[d-1],x=e[d+1],S=!Cu(f.color),R=S&&!!m&&Cu(m.color),v=S&&!!x&&Cu(x.color);R&&o.push([c,e2(m.color)]),v&&o.push([c,e2(x.color)]),!R&&!v&&o.push([c,f.color])});let r=o[0][0],i=o[o.length-1][0],s=i-r;if(n&&s>1e-4){let f=Math.floor(-r/s),d=Math.ceil((a-r)/s)-f;if(d>200)return null;let c=o;o=[];for(let m=f;m<f+d;m++)for(let[x,S]of c)o.push([x+m*s,S]);r+=f*s,i=r+d*s}let u=Math.max(i-r,.02/Math.max(t,1e-6));return{from:r,to:r+u,stops:o.map(([f,d])=>[Math.min(1,Math.max(0,(f-r)/u)),d])}}function r2(e,t,n,a){if(t.kind==="linear"){let x=t.angle;if(t.corner){let q=Math.atan2(a,n);x={tr:q,br:Math.PI-q,bl:Math.PI+q,tl:-q}[t.corner]??q}let S=Math.sin(x),R=Math.cos(x),v=Math.abs(n*S)+Math.abs(a*R),h=t2(t.stops,v,t.repeating);if(!h)return;let g=q=>n/2+S*v*(q-.5),b=q=>a/2-R*v*(q-.5),w=e.createLinearGradient(g(h.from),b(h.from),g(h.to),b(h.to));for(let[q,C]of h.stops)w.addColorStop(q,C);e.fillStyle=w,e.fillRect(0,0,n,a);return}let[l,o]=ep(t.at,n,a),r=[Math.abs(l),Math.abs(n-l)],i=[Math.abs(o),Math.abs(a-o)],s=t.extent.startsWith("closest")?Math.min:Math.max,u=s(...r),f=s(...i);if(t.size.length?(u=Kr(t.size[0],n),f=t.size[1]?Kr(t.size[1],a):u):t.circle?u=f=t.extent.endsWith("corner")?Math.hypot(u,f):s(u,f):t.extent.endsWith("corner")&&(u*=Math.SQRT2,f*=Math.SQRT2),u<.01||f<.01)return;let d=t2(t.stops,u,t.repeating,Math.hypot(Math.max(...r)/u,Math.max(...i)/f));if(!d)return;let c=Math.max(0,u*d.from),m=e.createRadialGradient(0,0,c,0,0,Math.max(u*d.to,c+.001));for(let[x,S]of d.stops)m.addColorStop(x,S);e.save(),e.translate(l,o),e.scale(1,f/u),e.fillStyle=m,e.fillRect(-l,-o*u/f,n,a*u/f),e.restore()}function s3(e,t,n,a,l){let o=i3(t),r=Co(t.backgroundSize,","),i=Co(t.backgroundPosition,","),s=Co(t.backgroundRepeat,",");for(let u=o.length-1;u>=0;u--){let f=o[u];if(!f)continue;let d=null,c=n.w,m=n.h;if(f.kind==="url"){if(d=l2(f.src),!tp(d,l)||!is(d))continue;c=d.naturalWidth,m=d.naturalHeight}let x=r[u%r.length]??"auto";if(x==="cover"||x==="contain"){let z=(x==="cover"?Math.max:Math.min)(n.w/c,n.h/m);c*=z,m*=z}else{let[z="auto",H="auto"]=Co(x," "),K=c/m;z!=="auto"&&(c=Kr(z,n.w)),H!=="auto"&&(m=Kr(H,n.h)),d&&z!=="auto"&&H==="auto"&&(m=c/K),d&&z==="auto"&&H!=="auto"&&(c=m*K)}if(!(c>=.5&&m>=.5))continue;let[S,R]=ep(i[u%i.length]??"0% 0%",n.w-c,n.h-m),v=s[u%s.length]??"repeat",[h,g=h]=v.split(" "),b=v!=="repeat-y"&&h!=="no-repeat",w=v!=="repeat-x"&&g!=="no-repeat",q=n.x+S,C=n.y+R,_=b?Math.floor((a.x-q)/c):0,Q=b?Math.floor((a.x+a.w-q-.01)/c):0,Y=w?Math.floor((a.y-C)/m):0,T=w?Math.floor((a.y+a.h-C-.01)/m):0;if(!((Q-_+1)*(T-Y+1)>400))try{for(let z=Y;z<=T;z++)for(let H=_;H<=Q;H++)e.save(),e.translate(q+H*c,C+z*m),d?e.drawImage(d,0,0,c,m):r2(e,f,c,m),e.restore()}catch{e.restore()}}}const glassFontMetrics=new Map();
+`,nE=["uSize","uUnit","uCenter","uStretch","uHalf","uRadius","uBevel","uRefract","uShift","uMag","uDisp","uBlurC","uBlurE","uBlurShift","uSurface","uTopRefl","uFrostCenter","uFrostEdge","uFrost","uInner","uLightDir","uLightMix","uDevicePx","uRim","uCaustic","uLight","uLensOn","uFgHide","uShSoft","uShOff","uShOp"];oE=null});var WA={};Kd(WA,{mount:()=>VA,mountFloatingGlass:()=>QA,mountBadge:()=>pE,mountCreditLens:()=>TE,mountGlassInput:()=>Xd,mountHeaderGlass:()=>jA,followGlass:()=>w2,mountIslandGlass:()=>KA,mountManualCourse:()=>xE,mountPdfExport:()=>bE,mountPoolControls:()=>wE,mountKeywordGlass:()=>mountKeywordGlass,mountResetGlass:()=>YA,mountRulesToggle:()=>vE,mountScheduleGlass:()=>PA,mountSearchGlass:()=>mE,mountTargetApply:()=>gE,mountTermPicker:()=>yE});var Es=He(En()),oi=He(jf()),Yd=He(uc());var nn=He(En());var n3=["TopLeft","TopRight","BottomRight","BottomLeft"];function a3(e,t,n){let a=e.borderTopLeftRadius;return!a.includes("%")&&!a.includes(" ")&&a===e.borderTopRightRadius&&a===e.borderBottomRightRadius&&a===e.borderBottomLeftRadius?Math.min(parseFloat(a)||0,t/2,n/2):n3.map(l=>{let[o="0",r=o]=e[`border${l}Radius`].split(" ");return{x:Math.max(0,Kr(o,t)),y:Math.max(0,Kr(r,n))}})}var a2=e=>typeof e=="number"?e>0:e.some(t=>t.x>0&&t.y>0),l3=(e,t)=>typeof e=="number"?Math.max(0,e-t):e.map(n=>({x:Math.max(0,n.x-t),y:Math.max(0,n.y-t)})),Cu=e=>!!e&&e!=="transparent"&&!/rgba\(.*,\s*0\)$/.test(e)&&!/\/\s*0\)$/.test(e);function Co(e,t){let n=[],a=0,l=0;for(let o=0;o<e.length;o++){let r=e[o];r==="("?a++:r===")"?a--:r===t&&a===0&&(n.push(e.slice(l,o)),l=o+1)}return n.push(e.slice(l)),n.map(o=>o.trim()).filter(Boolean)}var Kr=(e,t)=>e.endsWith("%")?t*parseFloat(e)/100:parseFloat(e)||0;function os(e,t){if(!e)return t/2;let n=/^calc\(([-\d.]+)% ([+-]) ([\d.]+)px\)$/.exec(e);return n?t*Number(n[1])/100+(n[2]==="-"?-1:1)*Number(n[3]):/^-?[\d.]/.test(e)?Kr(e,t):e==="left"||e==="top"?0:e==="right"||e==="bottom"?t:t/2}function ep(e,t,n){let[a,l,o,r]=Co(e," ");return r?[a==="right"?t-os(l,t):os(l,t),o==="bottom"?n-os(r,n):os(r,n)]:((a==="top"||a==="bottom"||l==="left"||l==="right")&&([a,l]=[l,a]),[os(a,t),os(l,n)])}var Wx=new WeakMap;function is(e,t=""){let n=Wx.get(e);if(n&&n.key===t)return n.ok;let a=!1;try{let l=document.createElement("canvas");l.width=l.height=1;let o=l.getContext("2d",{willReadFrequently:!0});o&&(o.drawImage(e,0,0,1,1),o.getImageData(0,0,1,1),a=!0)}catch{}return Wx.set(e,{key:t,ok:a}),a}var I0=new WeakMap;function tp(e,t){if(e.complete)return e.naturalWidth>0;if(!t)return!1;let n=I0.get(e);if(!n){let a=n=new Set;I0.set(e,a),e.addEventListener("load",()=>{I0.delete(e),a.forEach(l=>l())},{once:!0})}return n.add(t),!1}var o3=e=>{try{let t=new URL(e,location.href);return t.protocol==="data:"||t.protocol==="blob:"||t.origin===location.origin}catch{return!1}},Kf=new Map;function l2(e){let t=Kf.get(e);return t||(Kf.size>200&&Kf.clear(),t=new Image,o3(e)||(t.crossOrigin="anonymous"),t.decoding="async",t.src=e,Kf.set(e,t)),t}function Zx(e,t,n,a,l,o,r){let i=r.objectFit,s=l.w,u=l.h;if(i!=="fill"){let m=Math.min(l.w/n,l.h/a),x=i==="cover"?Math.max(l.w/n,l.h/a):i==="none"?1:i==="scale-down"?Math.min(1,m):m;s=n*x,u=a*x}let[f,d]=ep(r.objectPosition,l.w-s,l.h-u),c=a2(o)||s>l.w+.5||u>l.h+.5;c&&(e.save(),e.beginPath(),e.roundRect(l.x,l.y,l.w,l.h,o),e.clip()),e.drawImage(t,l.x+f,l.y+d,s,u),c&&e.restore()}var Ix=new WeakMap,$x=!1;function r3(e,t,n,a,l,o){if($x)return;let r=`${n}|${o}|${Math.round(a.w)}x${Math.round(a.h)}`,i=Ix.get(t);if(!i||i.key!==r){let s=t.cloneNode(!0),u=[t,...t.querySelectorAll("*")],f=[s,...s.querySelectorAll("*")];u.forEach((c,m)=>{let x=getComputedStyle(c),S=f[m];S.removeAttribute("class"),S.style.fill=x.fill,S.style.stroke=x.stroke,S.style.animation="none"}),s.setAttribute("xmlns","http://www.w3.org/2000/svg"),s.setAttribute("width",String(a.w)),s.setAttribute("height",String(a.h)),s.style.color=n;let d=new Image;d.src=`data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(s))}`,i={key:r,image:d},Ix.set(t,i)}tp(i.image,l)&&(is(i.image)?e.drawImage(i.image,a.x,a.y,a.w,a.h):$x=!0)}function Jx(e,t){let n=[];for(let a of e){let l=Co(a," "),o=[];for(;l.length&&/^-?[\d.]+(%|px)$/.test(l[l.length-1]);)o.unshift(l.pop());if(!l.length)continue;let r=l.join(" ").replace(/currentcolor/gi,t);o.length||n.push({color:r,at:null,px:!1});for(let i of o)n.push({color:r,at:parseFloat(i),px:i.endsWith("px")})}return n.length>1?n:null}function o2(e,t){let n=/^url\((['"]?)(.*)\1\)$/.exec(e);if(n)return{kind:"url",src:n[2]};let a=/^(repeating-)?(linear|radial)-gradient\(([\s\S]*)\)$/.exec(e);if(!a)return null;let l=!!a[1],o=Co(a[3],","),r=o[0]??"",i=r.replace(/\bin\s+[\w-]+(\s+\w+\s+hue)?/i,"").trim(),s=i===""&&r!=="";if(a[2]==="linear"){let x=Math.PI,S="",R=s;if(/^to\s/.test(i)){let h=/top/.test(i)?"t":/bottom/.test(i)?"b":"",g=/left/.test(i)?"l":/right/.test(i)?"r":"";h&&g?S=h+g:x={t:0,r:Math.PI/2,b:Math.PI,l:Math.PI*1.5}[h||g]??Math.PI,R=!0}else if(/^-?[\d.]+(deg|grad|rad|turn)$/.test(i)){let h=parseFloat(i);x=i.endsWith("turn")?h*Math.PI*2:i.endsWith("grad")?h*Math.PI/200:i.endsWith("rad")?h:h*Math.PI/180,R=!0}let v=Jx(R?o.slice(1):o,t);return v&&{kind:"linear",repeating:l,stops:v,angle:x,corner:S}}let u=s||/^(circle|ellipse|closest-|farthest-|at\s|-?[\d.]+(px|%))/.test(i),[f="",d="center"]=u?i.split(/\s*\bat\s+/):[],c=f.match(/-?[\d.]+(px|%)/g)??[],m=Jx(u?o.slice(1):o,t);return m&&{kind:"radial",repeating:l,stops:m,circle:/circle/.test(f)||c.length===1,extent:/(closest|farthest)-(side|corner)/.exec(f)?.[0]??"farthest-corner",size:c,at:d}}var Qf=new Map;function i3(e){let t=e.backgroundImage,n=/currentcolor/i.test(t)?`${t}|${e.color}`:t,a=Qf.get(n);return a||(Qf.size>300&&Qf.clear(),a=Co(t,",").map(l=>o2(l,e.color)),Qf.set(n,a)),a}function e2(e){let t=/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/.exec(e);if(t)return`rgba(${t[1]}, ${t[2]}, ${t[3]}, 0)`;let n=/^([a-z-]+\([^/)]+?)\s*(\/[^)]*)?\)$/.exec(e);return n?`${n[1]} / 0)`:e}function t2(e,t,n,a=1){let l=e.map(f=>f.at===null?null:f.px?f.at/Math.max(t,1e-6):f.at/100);l[0]===null&&(l[0]=0),l[l.length-1]===null&&(l[l.length-1]=1);for(let f=1;f<l.length;f++){if(l[f]===null){let d=f;for(;l[d]===null;)d++;let c=l[f-1],m=Math.max(l[d],c);for(let x=f;x<d;x++)l[x]=c+(m-c)*(x-f+1)/(d-f+1)}l[f]=Math.max(l[f],l[f-1])}let o=[];e.forEach((f,d)=>{let c=l[d],m=e[d-1],x=e[d+1],S=!Cu(f.color),R=S&&!!m&&Cu(m.color),v=S&&!!x&&Cu(x.color);R&&o.push([c,e2(m.color)]),v&&o.push([c,e2(x.color)]),!R&&!v&&o.push([c,f.color])});let r=o[0][0],i=o[o.length-1][0],s=i-r;if(n&&s>1e-4){let f=Math.floor(-r/s),d=Math.ceil((a-r)/s)-f;if(d>200)return null;let c=o;o=[];for(let m=f;m<f+d;m++)for(let[x,S]of c)o.push([x+m*s,S]);r+=f*s,i=r+d*s}let u=Math.max(i-r,.02/Math.max(t,1e-6));return{from:r,to:r+u,stops:o.map(([f,d])=>[Math.min(1,Math.max(0,(f-r)/u)),d])}}function r2(e,t,n,a){if(t.kind==="linear"){let x=t.angle;if(t.corner){let q=Math.atan2(a,n);x={tr:q,br:Math.PI-q,bl:Math.PI+q,tl:-q}[t.corner]??q}let S=Math.sin(x),R=Math.cos(x),v=Math.abs(n*S)+Math.abs(a*R),h=t2(t.stops,v,t.repeating);if(!h)return;let g=q=>n/2+S*v*(q-.5),b=q=>a/2-R*v*(q-.5),w=e.createLinearGradient(g(h.from),b(h.from),g(h.to),b(h.to));for(let[q,C]of h.stops)w.addColorStop(q,C);e.fillStyle=w,e.fillRect(0,0,n,a);return}let[l,o]=ep(t.at,n,a),r=[Math.abs(l),Math.abs(n-l)],i=[Math.abs(o),Math.abs(a-o)],s=t.extent.startsWith("closest")?Math.min:Math.max,u=s(...r),f=s(...i);if(t.size.length?(u=Kr(t.size[0],n),f=t.size[1]?Kr(t.size[1],a):u):t.circle?u=f=t.extent.endsWith("corner")?Math.hypot(u,f):s(u,f):t.extent.endsWith("corner")&&(u*=Math.SQRT2,f*=Math.SQRT2),u<.01||f<.01)return;let d=t2(t.stops,u,t.repeating,Math.hypot(Math.max(...r)/u,Math.max(...i)/f));if(!d)return;let c=Math.max(0,u*d.from),m=e.createRadialGradient(0,0,c,0,0,Math.max(u*d.to,c+.001));for(let[x,S]of d.stops)m.addColorStop(x,S);e.save(),e.translate(l,o),e.scale(1,f/u),e.fillStyle=m,e.fillRect(-l,-o*u/f,n,a*u/f),e.restore()}function s3(e,t,n,a,l){let o=i3(t),r=Co(t.backgroundSize,","),i=Co(t.backgroundPosition,","),s=Co(t.backgroundRepeat,",");for(let u=o.length-1;u>=0;u--){let f=o[u];if(!f)continue;let d=null,c=n.w,m=n.h;if(f.kind==="url"){if(d=l2(f.src),!tp(d,l)||!is(d))continue;c=d.naturalWidth,m=d.naturalHeight}let x=r[u%r.length]??"auto";if(x==="cover"||x==="contain"){let z=(x==="cover"?Math.max:Math.min)(n.w/c,n.h/m);c*=z,m*=z}else{let[z="auto",H="auto"]=Co(x," "),K=c/m;z!=="auto"&&(c=Kr(z,n.w)),H!=="auto"&&(m=Kr(H,n.h)),d&&z!=="auto"&&H==="auto"&&(m=c/K),d&&z==="auto"&&H!=="auto"&&(c=m*K)}if(!(c>=.5&&m>=.5))continue;let[S,R]=ep(i[u%i.length]??"0% 0%",n.w-c,n.h-m),v=s[u%s.length]??"repeat",[h,g=h]=v.split(" "),b=v!=="repeat-y"&&h!=="no-repeat",w=v!=="repeat-x"&&g!=="no-repeat",q=n.x+S,C=n.y+R,_=b?Math.floor((a.x-q)/c):0,Q=b?Math.floor((a.x+a.w-q-.01)/c):0,Y=w?Math.floor((a.y-C)/m):0,T=w?Math.floor((a.y+a.h-C-.01)/m):0;if(!((Q-_+1)*(T-Y+1)>400))try{for(let z=Y;z<=T;z++)for(let H=_;H<=Q;H++)e.save(),e.translate(q+H*c,C+z*m),d?e.drawImage(d,0,0,c,m):r2(e,f,c,m),e.restore()}catch{e.restore()}}}const glassFontMetrics=new Map();
 document.fonts?.addEventListener("loadingdone",()=>glassFontMetrics.clear());
 function u3(e,t,n,a,l,o,r,i){let s=t.textContent??"",u=s.replace(/\s+/g," ").trim();if(!u)return;i.selectNodeContents(t);let f=[...i.getClientRects()].filter(g=>g.width>.5);if(!f.some(r))return;let d=n.textTransform;d==="uppercase"?u=u.toLocaleUpperCase(o):d==="lowercase"?u=u.toLocaleLowerCase(o):d==="capitalize"&&(u=u.replace(/(^|\s)(\S)/g,(g,b,w)=>b+w.toUpperCase()));let c=n.direction==="rtl";e.font=`${n.fontStyle} ${n.fontWeight} ${n.fontSize} ${n.fontFamily}`,"letterSpacing"in e&&(e.letterSpacing=n.letterSpacing==="normal"?"0px":n.letterSpacing),e.direction=c?"rtl":"ltr",e.textAlign="left",e.fillStyle=n.color,e.textBaseline="alphabetic";const key=e.font+"|"+e.letterSpacing+"|"+e.direction;
 let metrics=glassFontMetrics.get(key);
@@ -4992,7 +5133,15 @@ B.globalAlpha=a,B.fillStyle=m,B.fillRect(-L,-M,f+2*L,d+M+O),B.globalAlpha=1,B.fo
   cap.className="course-check-cap";cap.setAttribute("aria-hidden","true");input.after(cap);
   const root=(0,Oa.createRoot)(cap);
   return ()=>root.render((0,Ue.jsx)(kA,{input}));
-}),i=Array.from(e.querySelectorAll(".course-switch-mount"),u=>{let f=u.closest("fieldset"),[d,c]=f.querySelectorAll('input[type="radio"]'),m=getComputedStyle(f),x=m.getPropertyValue("--switch-left").trim(),S=m.getPropertyValue("--switch-right").trim(),R="\u5207\u6362"+f.querySelector("legend").textContent,v=(0,Oa.createRoot)(u),h=g=>(g?c:d).click();return()=>v.render((0,Ue.jsx)(dE,{checked:c.checked,disabled:c.disabled,onChange:h,label:"",controlLabel:R,size:"md",color:S,offColor:x}))});function s(){for(let u of l)u.disabled=a.checked;for(const draw of r)draw();for(let u of i)u()}return s(),e.addEventListener("change",u=>{u.target.matches('[name^="course-"]')&&s()}),mg().then(()=>e.classList.add("course-glass-caps-ready")).catch(()=>{}),{clearInputs(){t.clear()},refreshChoices:s}}function wE(){for(let e of document.querySelectorAll(".credit-progress-glass"))(0,Oa.createRoot)(e).render((0,Ue.jsx)(ra,{material:"clear",tint:.16,blur:2,swell:!1,pull:!1,except:"#"+e.parentElement.id}));for(let e of document.querySelectorAll(".pool-reset-glass, button.pool-filter")){let t=e.classList.contains("pool-filter"),n=t||e.classList.contains("category-reset"),a=e.textContent;(0,Oa.createRoot)(e).render((0,Ue.jsxs)(Ue.Fragment,{children:[(0,Ue.jsx)(ra,{material:n?"tinted":"clear",tint:.18,blur:2,swell:!t,pull:!t}),e.id==="btn-filter-reset"&&(0,Ue.jsx)("svg",{"aria-hidden":"true",focusable:"false",width:"15",height:"15",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"1.8",strokeLinecap:"round",strokeLinejoin:"round",children:(0,Ue.jsx)("path",{d:"M3.5 4.5v5h5M4 9a8 8 0 1 1 .8 8"})}),(0,Ue.jsx)(mr,{children:a})]}))}}var li=He(En()),EE=He(jf());var Vd=He(Kt()),SE=32,GA={w:245,h:120},HA={w:132,h:68},qA=22,ja={x:80,top:80,bottom:220};function FA({input:e,host:t}){let[n,a]=(0,li.useState)(e.valueAsNumber);(0,li.useEffect)(()=>{let C=()=>a(e.valueAsNumber),_=()=>t.classList.remove("pointer-focused");return C(),e.addEventListener("input",C),e.addEventListener("keydown",_),e.addEventListener("blur",_),()=>{e.removeEventListener("input",C),e.removeEventListener("keydown",_),e.removeEventListener("blur",_)}},[e,t]);function l(C){e.valueAsNumber!==C&&(e.valueAsNumber=C,e.dispatchEvent(new Event("input",{bubbles:!0})))}let[o,{width:r}]=iE(),i=Number(e.min),s=Number(e.max),u=Number(e.step),f=12/SE,d=Math.max(r/f,1),c=no((n-i)/(s-i)),m=(0,li.useRef)({value:{x:c,v:0},press:{x:0,v:0},stretch:0,pressed:!1}),x=(0,li.useRef)(null),S=()=>{let C=m.current,_=ys(C.press.x,HA,GA,.82,ni),Q=no(C.press.x),Y=_.hx*(1-.44*Q);return{lens:_,x:Math.min(d-Y,Math.max(Y,C.value.x*d-qA*Q))}},{canvasRef:R,invalidate:v}=xs({width:r+ja.x*2*f,height:(ja.top+ja.bottom)*f,unit:f,cursorLight:!0,step(C,_){let Q=m.current,Y=Q.pressed?1:0;if(_)return Q.value={x:c,v:0},Q.press={x:Y,v:0},Q.stretch=0,!1;let T=to(Q.value,c,30,1,C),z=Q.value.v*d,H=Math.max(-.04,Math.min(.04,z*3e-5*3));Q.stretch+=(H-Q.stretch)*Math.min(1,C*18);let K=to(Q.press,Y,No.omega,No.zeta,C);return T||K||Math.abs(Q.stretch)>1e-4},draw(C,_,Q){r>0&&!t.classList.contains("lens-ready")&&t.classList.add("lens-ready");let Y=m.current;Hd(C,{x:ja.x*f,y:ja.top*f,length:r,height:SE*f,fillEnd:(ja.x+Y.value.x*d)*f,track:Q.track,accent:Q.accent});let{lens:T,x:z}=S();return{...T,x:ja.x+z,y:ja.top,stretchX:1+Math.abs(Y.stretch),stretchY:1-Math.abs(Y.stretch)*.45,shiftX:Y.stretch*-60,frostCenter:"#ffffff",frostEdge:"#e9ebef"}}}),h=C=>{let _=i+no(C)*(s-i);l(Math.min(s,Math.max(i,Math.round(_/u)*u)))},g=C=>C.clientX-C.currentTarget.getBoundingClientRect().left,b=C=>{if(C.button!==0||!C.isPrimary||x.current||!r)return;C.currentTarget.setPointerCapture(C.pointerId),t.classList.add("pointer-focused"),e.focus({preventScroll:!0}),m.current.pressed=!0,v();let _=g(C),{lens:Q,x:Y}=S(),T=c;Math.abs(_/f-Y)>Q.hx+8&&(T=_/r,h(T)),x.current={id:C.pointerId,startX:_,startFraction:T,before:n},C.preventDefault()},w=C=>{let _=x.current;if(!_||C.pointerId!==_.id)return;let Q=g(C);Q<=1?h(0):Q>=r-1?h(1):h(_.startFraction+(Q-_.startX)/r)},q=C=>{let _=x.current;!_||C.pointerId!==_.id||(C.type==="pointercancel"&&l(_.before),x.current=null,m.current.pressed=!1,v(),e.valueAsNumber!==_.before&&e.dispatchEvent(new Event("change",{bubbles:!0})))};return(0,Vd.jsx)("div",{ref:o,className:"credit-lens-track",onPointerDown:b,onPointerMove:w,onPointerUp:q,onPointerCancel:q,onLostPointerCapture:q,children:(0,Vd.jsx)("canvas",{ref:R,style:{left:-ja.x*f,top:"50%",marginTop:-ja.top*f,width:r+ja.x*2*f,height:(ja.top+ja.bottom)*f}})})}function TE(e){let t=e.parentElement,n=t.querySelector(".credit-lens");(0,EE.createRoot)(n).render((0,Vd.jsx)(FA,{input:e,host:t}))}var La=He(Kt());function XA({canOpen:e,open:t,onError:n,ready:a}){let[l,o]=(0,Es.useState)("\u6B63\u5728\u751F\u6210"),r=(0,Es.useRef)(null),i=()=>r.current?.querySelector('[role="slider"]');(0,Es.useEffect)(()=>{let u=i();if(u)return ew(u,ku.from)},[]);function s(){let u=e();o(u?"\u6B63\u5728\u751F\u6210":"\u6B63\u5728\u6838\u5BF9\u5B66\u5206");let f=i(),d=f.closest(".wrap");d.inert=!0;let c=S=>{try{t(S)}finally{d.inert=!1}},m=new Promise((S,R)=>{setTimeout(()=>{u?S():(d.inert=!1,R(new Error("\u9009\u8BFE\u6761\u4EF6\u672A\u6EE1\u8DB3")))},Ya.gather)});if(J2({...cd(f,ku.from),under:null,colors:ku.colors,tune:ku.tune,work:m,change:()=>c(!1)})||!u)return m;setTimeout(()=>c(!0),520)}return(0,La.jsx)("div",{ref:r,"data-sweep-keep":"",className:"schedule-slide-room",children:(0,La.jsx)(R2,{size:"lg",fill:!0,hint:a,shimmer:a,fillClassName:"schedule-slide-fill",pendingLabel:l,successLabel:"\u5DF2\u751F\u6210\u9009\u8BFE\u8868",errorLabel:"\u6761\u4EF6\u672A\u6EE1\u8DB3\uFF0C\u8C03\u6574\u540E\u91CD\u8BD5",onConfirm:s,onConfirmError:n,children:"\u5411\u53F3\u6ED1\u52A8\u751F\u6210\u9009\u8BFE\u8868"})})}function VA(e,t,n,a){let l=(0,oi.createRoot)(e),o=0,r=e.classList.contains("ready");function i(){l.render((0,La.jsx)(XA,{ready:r,canOpen:()=>(e.classList.remove("slide-error"),t()),open:n,onError:()=>{e.classList.add("slide-error"),a()}},o))}function s(){e.classList.remove("slide-error"),o++,i()}return i(),{reset:s,setReady(u){r!==u&&(r=u,i())},clearError(){e.classList.contains("slide-error")&&s()}}}var Pd={material:"clear",tint:.12,blur:1.5};function YA(e){let t=Array.from(e.querySelectorAll(".dialog-actions button[data-glass-host]"));(0,oi.createRoot)(document.createDocumentFragment()).render(t.map(n=>(0,Yd.createPortal)((0,La.jsx)(ra,{material:"tinted",swell:!1,pull:!1}),n,n.id)))}function PA(){let e=document.querySelectorAll("#schedule .schedule-clear-button");(0,oi.createRoot)(document.createDocumentFragment()).render(Array.from(e,t=>(0,Yd.createPortal)((0,La.jsx)(ra,{...Pd,backdrop:"#schedule"}),t,t.id)))}function jA(){let e=document.querySelectorAll(".page-head .header-liquid,.zone-actions > button,#plan-actions");(0,oi.createRoot)(document.createDocumentFragment()).render(Array.from(e,t=>(0,Yd.createPortal)((0,La.jsx)(ra,{material:"tinted",slack:t.classList.contains("search-trigger")||t.id==="plan-actions"?1:0}),t,t.id)))}function KA(e){(0,oi.createRoot)(e).render((0,La.jsx)(ra,{...Pd,scrollPad:144,except:"#sticky-progress",pull:!1}))}function QA(button){
+}),i=Array.from(e.querySelectorAll(".course-switch-mount"),u=>{let f=u.closest("fieldset"),[d,c]=f.querySelectorAll('input[type="radio"]'),m=getComputedStyle(f),x=m.getPropertyValue("--switch-left").trim(),S=m.getPropertyValue("--switch-right").trim(),R="\u5207\u6362"+f.querySelector("legend").textContent,v=(0,Oa.createRoot)(u),h=g=>(g?c:d).click();return()=>v.render((0,Ue.jsx)(dE,{checked:c.checked,disabled:c.disabled,onChange:h,label:"",controlLabel:R,size:"md",color:S,offColor:x}))});function s(){for(let u of l)u.disabled=a.checked;for(const draw of r)draw();for(let u of i)u()}return s(),e.addEventListener("change",u=>{u.target.matches('[name^="course-"]')&&s()}),mg().then(()=>e.classList.add("course-glass-caps-ready")).catch(()=>{}),{clearInputs(){t.clear()},refreshChoices:s}}function mountKeywordGlass(host,toggle=false){
+  const root=(0,oi.createRoot)(document.createDocumentFragment());
+  const create=host.id==="keyword-create";
+  root.render((0,Yd.createPortal)((0,La.jsx)(ra,{
+    material:toggle||create?"tinted":"clear",tint:toggle ? .18 : .5,blur:2,swell:!toggle,pull:!toggle
+  }),host));
+  return ()=>root.unmount();
+}
+function wE(){for(let e of document.querySelectorAll(".credit-progress-glass"))(0,Oa.createRoot)(e).render((0,Ue.jsx)(ra,{material:"clear",tint:.16,blur:2,swell:!1,pull:!1,except:"#"+e.parentElement.id}));for(let e of document.querySelectorAll(".pool-reset-glass, button.pool-filter")){let t=e.classList.contains("pool-filter"),n=t||e.classList.contains("category-reset"),a=e.textContent;(0,Oa.createRoot)(e).render((0,Ue.jsxs)(Ue.Fragment,{children:[(0,Ue.jsx)(ra,{material:n?"tinted":"clear",tint:.18,blur:2,swell:!t,pull:!t}),e.id==="btn-filter-reset"&&(0,Ue.jsx)("svg",{"aria-hidden":"true",focusable:"false",width:"15",height:"15",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"1.8",strokeLinecap:"round",strokeLinejoin:"round",children:(0,Ue.jsx)("path",{d:"M3.5 4.5v5h5M4 9a8 8 0 1 1 .8 8"})}),(0,Ue.jsx)(mr,{children:a})]}))}}var li=He(En()),EE=He(jf());var Vd=He(Kt()),SE=32,GA={w:245,h:120},HA={w:132,h:68},qA=22,ja={x:80,top:80,bottom:220};function FA({input:e,host:t}){let[n,a]=(0,li.useState)(e.valueAsNumber);(0,li.useEffect)(()=>{let C=()=>a(e.valueAsNumber),_=()=>t.classList.remove("pointer-focused");return C(),e.addEventListener("input",C),e.addEventListener("keydown",_),e.addEventListener("blur",_),()=>{e.removeEventListener("input",C),e.removeEventListener("keydown",_),e.removeEventListener("blur",_)}},[e,t]);function l(C){e.valueAsNumber!==C&&(e.valueAsNumber=C,e.dispatchEvent(new Event("input",{bubbles:!0})))}let[o,{width:r}]=iE(),i=Number(e.min),s=Number(e.max),u=Number(e.step),f=12/SE,d=Math.max(r/f,1),c=no((n-i)/(s-i)),m=(0,li.useRef)({value:{x:c,v:0},press:{x:0,v:0},stretch:0,pressed:!1}),x=(0,li.useRef)(null),S=()=>{let C=m.current,_=ys(C.press.x,HA,GA,.82,ni),Q=no(C.press.x),Y=_.hx*(1-.44*Q);return{lens:_,x:Math.min(d-Y,Math.max(Y,C.value.x*d-qA*Q))}},{canvasRef:R,invalidate:v}=xs({width:r+ja.x*2*f,height:(ja.top+ja.bottom)*f,unit:f,cursorLight:!0,step(C,_){let Q=m.current,Y=Q.pressed?1:0;if(_)return Q.value={x:c,v:0},Q.press={x:Y,v:0},Q.stretch=0,!1;let T=to(Q.value,c,30,1,C),z=Q.value.v*d,H=Math.max(-.04,Math.min(.04,z*3e-5*3));Q.stretch+=(H-Q.stretch)*Math.min(1,C*18);let K=to(Q.press,Y,No.omega,No.zeta,C);return T||K||Math.abs(Q.stretch)>1e-4},draw(C,_,Q){r>0&&!t.classList.contains("lens-ready")&&t.classList.add("lens-ready");let Y=m.current;Hd(C,{x:ja.x*f,y:ja.top*f,length:r,height:SE*f,fillEnd:(ja.x+Y.value.x*d)*f,track:Q.track,accent:Q.accent});let{lens:T,x:z}=S();return{...T,x:ja.x+z,y:ja.top,stretchX:1+Math.abs(Y.stretch),stretchY:1-Math.abs(Y.stretch)*.45,shiftX:Y.stretch*-60,frostCenter:"#ffffff",frostEdge:"#e9ebef"}}}),h=C=>{let _=i+no(C)*(s-i);l(Math.min(s,Math.max(i,Math.round(_/u)*u)))},g=C=>C.clientX-C.currentTarget.getBoundingClientRect().left,b=C=>{if(C.button!==0||!C.isPrimary||x.current||!r)return;C.currentTarget.setPointerCapture(C.pointerId),t.classList.add("pointer-focused"),e.focus({preventScroll:!0}),m.current.pressed=!0,v();let _=g(C),{lens:Q,x:Y}=S(),T=c;Math.abs(_/f-Y)>Q.hx+8&&(T=_/r,h(T)),x.current={id:C.pointerId,startX:_,startFraction:T,before:n},C.preventDefault()},w=C=>{let _=x.current;if(!_||C.pointerId!==_.id)return;let Q=g(C);Q<=1?h(0):Q>=r-1?h(1):h(_.startFraction+(Q-_.startX)/r)},q=C=>{let _=x.current;!_||C.pointerId!==_.id||(C.type==="pointercancel"&&l(_.before),x.current=null,m.current.pressed=!1,v(),e.valueAsNumber!==_.before&&e.dispatchEvent(new Event("change",{bubbles:!0})))};return(0,Vd.jsx)("div",{ref:o,className:"credit-lens-track",onPointerDown:b,onPointerMove:w,onPointerUp:q,onPointerCancel:q,onLostPointerCapture:q,children:(0,Vd.jsx)("canvas",{ref:R,style:{left:-ja.x*f,top:"50%",marginTop:-ja.top*f,width:r+ja.x*2*f,height:(ja.top+ja.bottom)*f}})})}function TE(e){let t=e.parentElement,n=t.querySelector(".credit-lens");(0,EE.createRoot)(n).render((0,Vd.jsx)(FA,{input:e,host:t}))}var La=He(Kt());function XA({canOpen:e,open:t,onError:n,ready:a}){let[l,o]=(0,Es.useState)("\u6B63\u5728\u751F\u6210"),r=(0,Es.useRef)(null),i=()=>r.current?.querySelector('[role="slider"]');(0,Es.useEffect)(()=>{let u=i();if(u)return ew(u,ku.from)},[]);function s(){let u=e();o(u?"\u6B63\u5728\u751F\u6210":"\u6B63\u5728\u6838\u5BF9\u5B66\u5206");let f=i(),d=f.closest(".wrap");d.inert=!0;let c=S=>{try{t(S)}finally{d.inert=!1}},m=new Promise((S,R)=>{setTimeout(()=>{u?S():(d.inert=!1,R(new Error("\u9009\u8BFE\u6761\u4EF6\u672A\u6EE1\u8DB3")))},Ya.gather)});if(J2({...cd(f,ku.from),under:null,colors:ku.colors,tune:ku.tune,work:m,change:()=>c(!1)})||!u)return m;setTimeout(()=>c(!0),520)}return(0,La.jsx)("div",{ref:r,"data-sweep-keep":"",className:"schedule-slide-room",children:(0,La.jsx)(R2,{size:"lg",fill:!0,hint:a,shimmer:a,fillClassName:"schedule-slide-fill",pendingLabel:l,successLabel:"\u5DF2\u751F\u6210\u9009\u8BFE\u8868",errorLabel:"\u6761\u4EF6\u672A\u6EE1\u8DB3\uFF0C\u8C03\u6574\u540E\u91CD\u8BD5",onConfirm:s,onConfirmError:n,children:"\u5411\u53F3\u6ED1\u52A8\u751F\u6210\u9009\u8BFE\u8868"})})}function VA(e,t,n,a){let l=(0,oi.createRoot)(e),o=0,r=e.classList.contains("ready");function i(){l.render((0,La.jsx)(XA,{ready:r,canOpen:()=>(e.classList.remove("slide-error"),t()),open:n,onError:()=>{e.classList.add("slide-error"),a()}},o))}function s(){e.classList.remove("slide-error"),o++,i()}return i(),{reset:s,setReady(u){r!==u&&(r=u,i())},clearError(){e.classList.contains("slide-error")&&s()}}}var Pd={material:"clear",tint:.12,blur:1.5};function YA(e){let t=Array.from(e.querySelectorAll(".dialog-actions button[data-glass-host]"));(0,oi.createRoot)(document.createDocumentFragment()).render(t.map(n=>(0,Yd.createPortal)((0,La.jsx)(ra,{material:"tinted",swell:!1,pull:!1}),n,n.id)))}function PA(){let e=document.querySelectorAll("#schedule .schedule-clear-button");(0,oi.createRoot)(document.createDocumentFragment()).render(Array.from(e,t=>(0,Yd.createPortal)((0,La.jsx)(ra,{...Pd,backdrop:"#schedule"}),t,t.id)))}function jA(){let e=document.querySelectorAll(".page-head .header-liquid,.zone-actions > button,#plan-actions");(0,oi.createRoot)(document.createDocumentFragment()).render(Array.from(e,t=>(0,Yd.createPortal)((0,La.jsx)(ra,{material:"tinted",slack:t.classList.contains("search-trigger")||t.id==="plan-actions"?1:0}),t,t.id)))}function KA(e){(0,oi.createRoot)(e).render((0,La.jsx)(ra,{...Pd,scrollPad:144,except:"#sticky-progress",pull:!1}))}function QA(button){
   const root=(0,oi.createRoot)(document.createDocumentFragment());
   let pulse=0;
   function paint(){
@@ -5129,6 +5278,54 @@ const FILTER_ON = {};                       // key -> boolean
 FILTERS.forEach(f => FILTER_ON[f.key] = false);
 /* 是否被任一已开启的筛选器排除 */
 const isFilteredOut = c => FILTERS.some(f => FILTER_ON[f.key] && f.match(c));
+
+/* 自定义条件只控制池内选修课的可见性。只看取并集，排除条件优先。 */
+const searchText = value => value.normalize('NFKC').trim().toLowerCase();
+const filterCaption = f => (f.mode==='include'?'只看':'排除')+'「'+f.keyword+'」';
+let customFilters=[];
+if(INJECTED?.offline && Array.isArray(INJECTED.customFilters)){
+  for(const f of INJECTED.customFilters){
+    if(!['include','exclude'].includes(f?.mode)||typeof f.keyword!=='string') continue;
+    const keyword=f.keyword.trim(),key=searchText(keyword);
+    if(key&&!customFilters.some(other=>searchText(other.keyword)===key))
+      customFilters.push({keyword,mode:f.mode,enabled:f.enabled===true});
+  }
+}
+function keywordMatches(course,keyword){
+  const query=searchText(keyword);
+  return [course.name,...courseTags(course)].some(text=>searchText(String(text)).includes(query));
+}
+function matchesPoolFilters(course,filters=customFilters){
+  if(course.type==='必修') return true;
+  if(isFilteredOut(course)) return false;
+  let hasInclude=false,included=false;
+  for(const filter of filters){
+    if(!filter.enabled) continue;
+    if(filter.mode==='exclude'){
+      if(keywordMatches(course,filter.keyword)) return false;
+    }else{
+      hasInclude=true;
+      if(keywordMatches(course,filter.keyword)) included=true;
+    }
+  }
+  return !hasInclude || included;
+}
+// 编辑、手动添加后仅关闭遮住这门新课的条件，已创建的关键词始终保留。
+function revealPoolCourse(course){
+  if(course.type!=='选修') return false;
+  let changed=false;
+  for(const f of FILTERS){
+    if(FILTER_ON[f.key]&&f.match(course)){FILTER_ON[f.key]=false;changed=true;}
+  }
+  const included=customFilters.some(f=>f.enabled && f.mode==='include' && keywordMatches(course,f.keyword));
+  for(const f of customFilters){
+    if(f.enabled && (f.mode==='include' ? !included : keywordMatches(course,f.keyword))){
+      f.enabled=false;
+      changed=true;
+    }
+  }
+  return changed;
+}
 
 /* 必修课 = 固定课：开局直接排进所属类别框，且不可拖动 / 不可移出 */
 const isLocked = c => c.type === '必修' && PLACE[c.id] !== 'pool';
@@ -6166,10 +6363,16 @@ function render({targetsApplied=false,from=null,drop=null,editId=null}={}){
     if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed',pressed);
   });
   const activeFilters = FILTERS.filter(f => FILTER_ON[f.key]);
-  const poolList = activeFilters.length ? poolAll.filter(c => c.type === '必修' || !isFilteredOut(c)) : poolAll;
+  const keywordActive=customFilters.some(f=>f.enabled);
+  const keywordButtons=$('custom-filter-list').children;
+  customFilters.forEach((f,i)=>{
+    const pressed=String(f.enabled),button=keywordButtons[i];
+    if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
+  });
+  const poolList=poolAll.filter(c=>matchesPoolFilters(c));
   const hiddenByFilter = poolAll.length - poolList.length;
   /* 各筛选器分别排除了几门（文案更清楚，例如「全英文 4 + 企业 4」） */
-  const excluded = activeFilters
+  const excluded = keywordActive ? [] : activeFilters
     .map(f => ({ key:f.key, label: f.label, n: poolAll.filter(c=>c.type==='选修'&&f.match(c)).length }))
     .filter(x => x.n > 0);
   const hiddenBreak = excluded.map(x => `${x.label} ${x.n}`)
@@ -6178,15 +6381,15 @@ function render({targetsApplied=false,from=null,drop=null,editId=null}={}){
   const poolBody = $('pool-body');
   poolBody.innerHTML = poolSlots.length
     ? poolSlots.map(s => cardHTML(s.c, s)).join('')
-    : `<div class="pool-empty">${hiddenByFilter ? `课程已被筛选器排除 ${hiddenByFilter} 门，暂无可选课程` : COURSES.length ? '暂无待选课程，请核对已选课程与目标' : '暂无课程，可在下方「手动添加课程」中创建。'}</div>`;
+    : `<div class="pool-empty">${hiddenByFilter ? `暂无符合条件的课程，可调整或重置筛选` : COURSES.length ? '暂无待选课程，请核对已选课程与目标' : '暂无课程，可在下方「手动添加课程」中创建。'}</div>`;
   rollText($('pool-count'),
     `${poolList.length} 门课程 · 按学期拆成 ${poolSlots.length} 张卡` +
-    (hiddenByFilter ? `（已排除 ${hiddenByFilter} 门：${hiddenBreak}）` : ''),'pool-count',
+    (hiddenByFilter ? `（${keywordActive ? '已筛去' : '已排除'} ${hiddenByFilter} 门${hiddenBreak?'：'+hiddenBreak:''}）` : ''),'pool-count',
     ['courses','cards','hidden',...excluded.map(x=>x.key)]);
   const emptyPool=poolBody.querySelector('.pool-empty');
   if(emptyPool) rollText(emptyPool,emptyPool.textContent,'pool-empty');
   /* 没有任何筛选器开启时，「重置筛选」置灰 */
-  $('btn-filter-reset').classList.toggle('empty', activeFilters.length === 0);
+  $('btn-filter-reset').classList.toggle('empty', !keywordActive && activeFilters.length===0);
 
   /* --- 两个类别框（框内按学期升序排列，多学期课程拆成多张卡；同学期保持原表顺序，必修在前） --- */
   const pubCards = renderZone('public', s.pub);
@@ -6287,7 +6490,9 @@ function moveCourse(course,from,drop=null){
   }
   PLACE[course.id]=adding?course.cat:'pool';
   lastMovedId=course.id;
-  toast(adding?`已选《${course.name}》+${course.credit} 学分`:`已退课《${course.name}》-${course.credit} 学分`);
+  const hiddenByKeyword=!adding&&customFilters.some(f=>f.enabled)&&!matchesPoolFilters(course);
+  toast(adding?`已选《${course.name}》+${course.credit} 学分`:`已退课《${course.name}》-${course.credit} 学分`+
+    (hiddenByKeyword?'，当前筛选已隐藏这门课':''));
   render({from,drop});
 }
 
@@ -6879,9 +7084,7 @@ const courseMenus=(()=>{
       if(stateSnapshot)stateSnapshot[id]=place;
       // 只清除会把新卡片藏起来的目标区筛选，其他搜索和筛选保持不变。
       let cleared=false;
-      if(c.type==='选修'&&place==='pool'){
-        for(const f of FILTERS)if(FILTER_ON[f.key]&&f.match(c)){FILTER_ON[f.key]=false;cleared=true;}
-      }
+      if(place==='pool')cleared=revealPoolCourse(c);
       for(const key of place==='both'?['public','major']:[place]){
         const input=$('search-'+key);
         if(input.value && !searchText(c.name).includes(searchText(input.value))){
@@ -7221,7 +7424,6 @@ function setupReset(){
 
 /* ================= 交互：待选课程池筛选器（可多个并存，各自独立开关） ================= */
 const courseSearchFields = document.querySelectorAll('.course-search input');
-const searchText = value => value.normalize('NFKC').trim().toLowerCase();
 function filterCourseCards(input){
   const body=$(input.getAttribute('aria-controls'));
   const query=searchText(input.value);
@@ -7297,7 +7499,166 @@ function setupFieldBounce(){
     });
   }
 }
+/* 弹窗创建的是独立草稿。只有“应用”收回弹窗后才更新选课池和导出数据。 */
+function setupKeywordFilters(){
+  const dialog=$('custom-filter-dialog'),form=$('custom-filter-form'),trigger=$('btn-filter-custom');
+  const field=$('filter-keyword'),create=$('keyword-create'),apply=$('custom-filter-apply');
+  const list=$('custom-filter-list'),drafts=$('keyword-drafts'),error=$('keyword-error');
+  const segment=form.querySelector('.ce-segment'),modes=form.elements.namedItem('keyword-mode');
+  let draft=[],mounted=[];
+  const label=(button,f)=>{
+    const caption=document.createElement('span');
+    caption.textContent=filterCaption(f);
+    button.append(caption);
+    button.setAttribute('aria-pressed',String(f.enabled));
+  };
+  const appear=el=>{
+    if(!dialogMotion.matches)el.animate?.([
+      {opacity:0,transform:'translateY(4px) scale(.94)'},{opacity:1,transform:'none'}
+    ],{duration:265,easing:'cubic-bezier(.2,.9,.32,1.2)'});
+  };
+  function resizeDraft(change){
+    // 增删条件时让弹窗从当前高度过渡，键盘弹出时仍受可视区域约束。
+    const body=form.querySelector('.ce-body');
+    const before=body.getBoundingClientRect().height;
+    change();
+    if(dialogMotion.matches || !body.animate || dialog.dataset.phase!=='open')return;
+    body.getAnimations().forEach(effect=>effect.cancel());
+    const after=body.getBoundingClientRect().height;
+    if(Math.abs(after-before)<1)return;
+    body.animate([{height:before+'px'},{height:after+'px'}],{duration:245,easing:'cubic-bezier(.22,.8,.24,1)'});
+    ScheduleSlide.followGlass(form);
+  }
+  function drawFilters(animate=false){
+    for(const unmount of mounted)unmount();
+    mounted=[];
+    list.replaceChildren();
+    for(const f of customFilters){
+      const button=document.createElement('button');
+      button.type='button';button.className='pool-filter';
+      button.dataset.mode=f.mode;
+      button.setAttribute('aria-controls','pool-body');
+      button.setAttribute('data-glass-host','');
+      button.title=filterCaption(f)+'，只筛选池内选修课';
+      label(button,f);
+      button.addEventListener('click',()=>{
+        f.enabled=!f.enabled;
+        render();
+      });
+      list.append(button);
+      mounted.push(ScheduleSlide.mountKeywordGlass(button,true));
+      if(animate)appear(button);
+    }
+    if(animate)ScheduleSlide.followGlass(list);
+  }
+  ScheduleSlide.mountKeywordGlass(trigger);
+  ScheduleSlide.mountKeywordGlass(create);
+  ScheduleSlide.mountResetGlass(dialog);
+  drawFilters();
+
+  // 输入框里的新词也参与预览，直接点“应用”时与点“创建”得到相同结果。
+  function pending(){
+    const keyword=field.value.trim(),mode=modes.value;
+    if(!keyword)return {filters:draft};
+    const key=searchText(keyword);
+    const found=draft.find(f=>searchText(f.keyword)===key);
+    if(found){
+      if(found.mode!==mode)return {error:'该关键词已有另一种筛选方式，请先移除原筛选器。'};
+      if(found.enabled)return {error:'该筛选器已开启，请换一个关键词。'};
+      return {filters:draft.map(f=>f===found?{...f,enabled:true}:f)};
+    }
+    return {filters:[...draft,{keyword,mode,enabled:true}]};
+  }
+  function updatePreview(){
+    const next=pending(),filters=next.filters||draft;
+    error.textContent=next.error||'';
+    error.hidden=!next.error;
+    field.setAttribute('aria-invalid',String(!!next.error));
+    create.disabled=!field.value.trim()||!!next.error;
+    apply.disabled=!!next.error || JSON.stringify(filters)===JSON.stringify(customFilters);
+    const pool=COURSES.filter(c=>PLACE[c.id]==='pool'&&c.type==='选修');
+    const query=searchText($('search-pool').value);
+    const count=pool.filter(c=>matchesPoolFilters(c,filters)&&(!query||searchText(c.name).includes(query))).length;
+    rollText($('keyword-preview-count'),'将显示 '+count+' / '+pool.length+' 门选修课');
+    $('keyword-preview-note').textContent=filters.filter(f=>f.enabled&&f.mode==='include').length>1
+      ? '只看条件满足任一项即可' : query ? '已计入当前搜索' : '';
+  }
+  function drawDrafts(){
+    drafts.replaceChildren();
+    drafts.parentElement.hidden=!draft.length;
+    for(const f of draft){
+      const item=document.createElement('div'),toggle=document.createElement('button'),remove=document.createElement('button');
+      item.className='keyword-item';item.dataset.enabled=String(f.enabled);item.dataset.mode=f.mode;
+      toggle.type=remove.type='button';toggle.className='keyword-switch';remove.className='keyword-remove';
+      label(toggle,f);
+      remove.textContent='×';
+      remove.setAttribute('aria-label','移除筛选器 '+filterCaption(f));
+      toggle.addEventListener('click',()=>{
+        f.enabled=!f.enabled;
+        item.dataset.enabled=String(f.enabled);
+        toggle.setAttribute('aria-pressed',String(f.enabled));
+        updatePreview();
+      });
+      remove.addEventListener('click',()=>{
+        const focus=(item.nextElementSibling||item.previousElementSibling)?.querySelector('.keyword-remove')||field;
+        resizeDraft(()=>{
+          draft=draft.filter(other=>other!==f);
+          item.remove();
+          drafts.parentElement.hidden=!draft.length;
+          updatePreview();
+        });
+        focus.focus({preventScroll:true});
+      });
+      item.append(toggle,remove);drafts.append(item);
+    }
+    updatePreview();
+  }
+  function createFilter(){
+    if(!field.value.trim())return;
+    const next=pending();
+    if(next.error){updatePreview();field.focus();return;}
+    const index=next.filters.findIndex((f,i)=>f!==draft[i]);
+    draft=next.filters;
+    field.value='';
+    resizeDraft(drawDrafts);
+    appear(drafts.children[index]);
+    field.focus({preventScroll:true});
+  }
+  const dismiss=glassDialog(dialog,trigger,{
+    onOpen(){
+      draft=customFilters.map(f=>({...f}));
+      modes.value='include';segment.dataset.mode=modes.value;
+      field.value='';drawDrafts();
+      form.querySelector('.ce-body').scrollTop=0;
+    },
+    onClose(result){
+      field.value='';
+      draft=[];drafts.replaceChildren();
+      if(!result)return;
+      customFilters=result;
+      drawFilters(true);
+      render();
+      toast(customFilters.length?'已应用自定义筛选':'已移除自定义筛选器');
+    }
+  });
+  segment.addEventListener('change',()=>{segment.dataset.mode=modes.value;updatePreview();});
+  field.addEventListener('input',e=>{if(!e.isComposing)updatePreview();});
+  field.addEventListener('compositionend',updatePreview);
+  field.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
+    e.preventDefault();
+    createFilter();
+  });
+  create.addEventListener('click',createFilter);
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    updatePreview();
+    if(!apply.disabled)dismiss(pending().filters.map(f=>({...f})));
+  });
+}
+
 function setupFilter(){
+  setupKeywordFilters();
   FILTERS.forEach(f => {
     const btn = $(f.btn);
     if (!btn) return;
@@ -7324,16 +7685,14 @@ function setupFilter(){
 
   /* 重置筛选：把所有筛选器恢复为关闭（已退掉的课不会自动选回，只是重新出现在课程池里） */
   $('btn-filter-reset').addEventListener('click', () => {
-    const wasOn = FILTERS.filter(f => FILTER_ON[f.key]);
-    if (!wasOn.length){
-      toast('两个筛选器都处于关闭状态，无需重置');
+    if(!FILTERS.some(f=>FILTER_ON[f.key])&&!customFilters.some(f=>f.enabled)){
+      toast('当前没有开启筛选');
       return;
     }
-    FILTERS.forEach(f => {
-      FILTER_ON[f.key] = false;
-    });
+    for(const f of FILTERS)FILTER_ON[f.key]=false;
+    for(const f of customFilters)f.enabled=false;
     render();
-    toast(`已重置筛选：${wasOn.map(f => f.label).join('、')}选修课重新可选`);
+    toast(customFilters.length?'已重置筛选，保留自定义筛选器':'已重置筛选');
   });
 }
 
@@ -7681,7 +8040,7 @@ function setupToTop(){
     surfaces = null;
     if (shown) layoutChanged();
   });
-  for (const id of ['target-apply-mount','course-term-group','term-clear-mount']){
+  for (const id of ['target-apply-mount','course-term-group','term-clear-mount','custom-filter-list']){
     const root = $(id);
     if (root) changed.observe(root, {childList:true, subtree:true});
   }
@@ -8416,7 +8775,7 @@ function buildPlanExport(){
   data.id = 'course-data';
   data.textContent = 'window.__ENOUGH_POINTS__=' + JSON.stringify({
     name: PLAN_NAME, subtitle: PLAN_SUBTITLE, scheduleTitle: SCHEDULE_TITLE, courses: COURSES, goal: GOAL, extraTerms: [...extraTerms],
-    place: PLACE, filters: FILTER_ON, scheduleOrder: Object.fromEntries(scheduleOrder), initialTargets: INITIAL_TARGETS, offline: true
+    place: PLACE, filters: FILTER_ON, customFilters, scheduleOrder: Object.fromEntries(scheduleOrder), initialTargets: INITIAL_TARGETS, offline: true
   }).replace(/</g, '\\u003c') + ';';
   page.querySelector('script').before(data);
   const blob = new Blob(['<!doctype html>\n' + page.documentElement.outerHTML],
@@ -8847,9 +9206,7 @@ function setupEditors(){
     }
     COURSES.push(c);PLACE[c.id]=toPool?'pool':cat;
     // Explicit pool additions remain visible even when a matching filter was enabled.
-    if(toPool && type==='选修') FILTERS.forEach(f=>{
-      if(FILTER_ON[f.key] && f.match(c)) FILTER_ON[f.key]=false;
-    });
+    if(toPool) revealPoolCourse(c);
     lastMovedId=null;render();
     clearManualInputs();
     resetCourseValidation();
