@@ -1205,6 +1205,34 @@
   @media(prefers-reduced-motion:reduce){.pool-filter,.pool-filter::after{transition:none;}}
   @media(max-width:650px){.pool-filter,#btn-filter-reset{min-height:40px;font-size:13px;}}
   #target-form .course-glass-input:has(.target-invalid){outline:2px solid #dc2626;outline-offset:1px;}
+  /* 数值保留真文本、原字重和基线。活动的数位上只有装饰层在动。 */
+  .ep-number{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .ep-column{position:relative;display:inline-block;isolation:isolate;vertical-align:baseline;}
+  .ep-ink{opacity:0;}
+  .ep-face{
+    position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;
+    text-align:center;opacity:0;line-height:inherit;transform-origin:50% 50%;
+  }
+  .ep-face::before{content:attr(data-digit);}
+  .ep-tail{display:inline-block;white-space:nowrap;transform-origin:left center;}
+  .ep-tail::before,.ep-ghost::before{content:attr(data-space);}
+  .ep-ghost::before{visibility:hidden;}
+  #target-form .target-input-mount{position:relative;}
+  .ep-input-view{
+    display:none;position:absolute;inset-block:0;z-index:2;align-items:center;white-space:nowrap;
+    pointer-events:none;user-select:none;-webkit-user-select:none;
+  }
+  @media screen and (prefers-reduced-motion:no-preference){
+    #target-form .target-input-mount:has(.ep-input-view:not([hidden]) .ep-column) input{
+      -webkit-text-fill-color:transparent;color:transparent;caret-color:#1e293b;
+    }
+    .ep-input-view:not([hidden]):has(.ep-column){display:flex;}
+  }
+  @media print,(prefers-reduced-motion:reduce){
+    .ep-ink{opacity:1!important;}
+    .ep-face,.ep-tail,.ep-input-view{display:none!important;}
+  }
+
   #target-form input.target-invalid{border-color:#dc2626;background:#fef2f2;outline-color:#fca5a5;color:#b91c1c;}
 </style>
 </head>
@@ -4252,6 +4280,327 @@ const fmt = n => (Math.round(n * 100) / 100).toString();
 const esc = v => String(v ?? '').replace(/[&<>"']/g,
   ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
+/* 数字滚动 · 按 Liquid Glass UI 的 GlassCounter 改写为离线原生 DOM 版本。
+   https://github.com/bilalgursen/liquid-glass/blob/main/src/components/liquid-glass/glass-counter.tsx
+   Spinning counter by Jakub Antalik, https://transitions.dev/detail.html?t=spinning-counter
+   MIT © 2026 Bilal Abdullah Gürşen，许可全文见上方组件授权说明。 */
+const rollingNumbers = (() => {
+  const REEL = {
+    stepDur: 130,
+    stagger: 90,
+    ease: [0.35, -0.02, 0.43, 1],
+    sideScale: 0.7,
+    sideOffset: 0.52,
+    sideOpacity: 0.17,
+    centerScale: 0.9,
+    centerBlur: 0.042,
+    anticDur: 100,
+    anticScale: 0.94,
+    anticLift: 0.125,
+    landDur: 740,
+    landPeak: 1.03,
+  }
+  /** The neighbours' blur in px at a font size: max(0.067em, 0.171em - 2.1px). */
+  const sideBlur = em => Math.max(0.067 * em, 0.171 * em - 2.1)
+
+  const STEP = (50 * Math.PI) / 180 // drum angle between two digits
+  const ENTER_MS = 120 // rest to rolling
+  const FADE_END = 1.8 // steps from the middle where a digit is gone
+  const LAND_AT = 0.6 // steps from the middle where the target starts landing
+  const ARRIVE_AT = 0.29 // share of the spring where it reaches the middle
+  const CLEAR_MS = 200 // blur + neighbours clearing at the start of the spring
+
+  function bezier([x1, y1, x2, y2]) {
+    const at = (a, b, t) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t
+    return (x) => {
+      if (x <= 0) return 0
+      if (x >= 1) return 1
+      let lo = 0
+      let hi = 1
+      let t = x
+      for (let i = 0; i < 20; i++) {
+        if (at(x1, x2, t) < x) lo = t
+        else hi = t
+        t = (lo + hi) / 2
+      }
+      return at(y1, y2, t)
+    }
+  }
+  const ease = bezier(REEL.ease)
+  function smooth(x) {
+    x = Math.max(0, Math.min(1, x))
+    return x * x * (3 - 2 * x)
+  }
+  // Damped wave: starts at 1, crosses 0, swings negative (the bounce), ends at 0.
+  function wave(s) {
+    return s >= 1 ? 0 : Math.exp(-3 * s) * Math.cos(3 * Math.PI * s) * (1 - s)
+  }
+  const WAVE_TROUGH = (() => {
+    let low = 0
+    for (let i = 1; i < 400; i++) low = Math.min(low, wave(i / 400))
+    return -low
+  })()
+
+  function look(dist, middle) {
+    const angle = Math.min(dist * STEP, Math.PI / 2)
+    // 1 in the middle, 0 at one step away, below 0 further back.
+    const face = (Math.cos(angle) - Math.cos(STEP)) / (1 - Math.cos(STEP))
+    return {
+      angle,
+      scale: REEL.sideScale + (middle - REEL.sideScale) * face,
+      back: dist <= 1 ? 1 + (REEL.sideOpacity - 1) * dist : REEL.sideOpacity * (1 - (dist - 1) / (FADE_END - 1)),
+    }
+  }
+  // 视野内最多四个字形。仅更新样式和伪元素，滚动中的 0–9 不会混入复制、朗读或表单值。
+  function place(col, pos, spread, middle, o, land) {
+    const radius = o.offset / Math.sin(STEP)
+    const base = Math.floor(pos)
+    for (let i = base - 1; i <= base + 2; i++) {
+      const cell = col.cells[(i % 4 + 4) % 4]
+      const p = i - pos, dist = Math.abs(p)
+      if (dist >= FADE_END) {
+        cell.style.opacity = '0'
+        continue
+      }
+      const d = (i % 10 + 10) % 10
+      if (cell.dataset.digit !== String(d)) cell.dataset.digit = d
+      const l = look(dist, middle)
+      let y = (p < 0 ? 1 : -1) * radius * Math.sin(l.angle)
+      const blur = (o.centerBlur + (o.sideBlur - o.centerBlur) * Math.min(dist, 1)) * spread
+      const away = Math.max(0, Math.min(1, (dist - 0.3) / 0.5))
+      let opacity = l.back * (1 - (1 - spread) * away)
+      let scale = l.scale, z = 100 - Math.round(dist * 10)
+      if (land && d === col.digit) {
+        y = y * land.arrive + land.lift
+        scale = land.scale
+        opacity = land.opacity
+        z = 200
+      }
+      cell.style.transform = 'translateY(' + y.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')'
+      cell.style.filter = blur > 0.01 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none'
+      cell.style.opacity = opacity.toFixed(3)
+      cell.style.zIndex = z
+    }
+  }
+  /** One frame of one column at `t`. Says whether it is still going. */
+  function step(c, t, o) {
+    if (c.done) return false
+    const local = t - c.start
+    if (local <= 0) return true
+    // Time per number is fixed, so a longer roll takes longer.
+    const share = c.total > 0 ? local / (c.total * REEL.stepDur) : 1
+    const left = c.total * (1 - (c.carried ? Math.min(1, share) : ease(share)))
+    const pos = c.from + c.dir * (c.total - left)
+    c.pos = pos
+    const enter = c.carried ? 1 : Math.min(1, local / ENTER_MS)
+    if (c.landAt === undefined && left < LAND_AT) c.landAt = t
+    const since = c.landAt === undefined ? -1 : t - c.landAt
+    if (since >= REEL.anticDur + REEL.landDur) {
+      c.el.textContent = String(c.digit)
+      c.el.className = ''
+      c.done = true
+      return false
+    }
+    const middle = 1 + (REEL.centerScale - 1) * enter
+    let spread = enter
+    let land = null
+    if (since >= 0) {
+      // Start from how the target looks right now, so nothing jumps.
+      if (!c.landFrom) c.landFrom = look(left, middle)
+      const arrive = 1 - smooth(since / (REEL.anticDur + REEL.landDur * ARRIVE_AT))
+      if (since < REEL.anticDur) {
+        // Anticipation: eases to anticScale, pulling back against the roll.
+        const a = smooth(since / REEL.anticDur)
+        land = {
+          scale: c.landFrom.scale + (REEL.anticScale - c.landFrom.scale) * a,
+          lift: -o.anticLift * a,
+          opacity: c.landFrom.back + (1 - c.landFrom.back) * a,
+          arrive,
+        }
+      } else {
+        // Spring: snaps into the middle, past 100%, then settles.
+        const sp = since - REEL.anticDur
+        const sn = sp / REEL.landDur
+        const w = wave(sn)
+        land = {
+          scale: sn < 1 / 6 ? 1 + (REEL.anticScale - 1) * w : 1 - ((REEL.landPeak - 1) * w) / WAVE_TROUGH,
+          lift: -o.anticLift * w,
+          opacity: 1,
+          arrive,
+        }
+        spread = 1 - Math.min(1, sp / CLEAR_MS)
+      }
+    }
+    place(c, pos, spread, middle, o, land)
+    return true
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const values = new Map(), active = new Map();
+  let frame = 0, ready = false;
+  function span(cls, decorative=false){
+    const el = document.createElement('span');
+    el.className = cls;
+    if(decorative) el.setAttribute('aria-hidden','true');
+    return el;
+  }
+  function settle(run){
+    run.el.textContent = run.text;
+    active.delete(run.key);
+  }
+  function finish(){
+    cancelAnimationFrame(frame);
+    frame = 0;
+    for(const run of active.values()) settle(run);
+  }
+  reduce.addEventListener?.('change', () => { if(reduce.matches) finish(); });
+  window.addEventListener('beforeprint', finish);
+  window.addEventListener('pagehide', finish);
+  document.addEventListener('visibilitychange', () => { if(document.hidden) finish(); });
+
+  // 一次读完字号，再集中更新所有数位，不在滚动过程中反复触发布局。
+  function tick(){
+    frame = 0;
+    if(reduce.matches || document.hidden) return finish();
+    for(const run of active.values()){
+      if(!run.el.isConnected){ active.delete(run.key); continue; }
+      if(!run.metrics){
+        const em = parseFloat(getComputedStyle(run.el).fontSize) || 16;
+        run.metrics = {offset:REEL.sideOffset*em, sideBlur:sideBlur(em),
+          centerBlur:REEL.centerBlur*em, anticLift:REEL.anticLift*em};
+      }
+    }
+    const now = performance.now();
+    for(const run of active.values()){
+      let moving = false;
+      for(const col of run.cols.values()) if(step(col,now,run.metrics)) moving = true;
+      if(run.exit){
+        const fade = smooth((now - run.exit.start - 100) / 230);
+        run.exit.el.style.opacity = 1 - fade;
+        run.exit.el.style.transform = 'scaleX(' + (1 - fade) + ')';
+        if(fade >= 1) { settle(run); continue; }
+      }
+      if(!moving) settle(run);
+    }
+    if(active.size) frame = requestAnimationFrame(tick);
+  }
+
+  // 以小数点为锚点，个位为 0，十分位为 -1。例如 49 → 49.5 不改变前两列。
+  const point = s => s.includes('.') ? s.indexOf('.') : s.length;
+  function atPlace(s, power){
+    return Number(s[point(s) - (power >= 0 ? power+1 : power)] || 0);
+  }
+  function column(old, from, digit, index, now, ghost=false){
+    if(old && !old.done && old.digit === digit && !old.ghost) return old;
+    const carried = !!old && !old.done;
+    if(carried) from = (old.pos % 10 + 10) % 10;
+    let total = (digit - from + 10) % 10, dir = 1;
+    if(carried && total > 9.5){ total = 10 - total; dir = -1; }
+    if(!carried && !total) return null;
+    const el = span('ep-column');
+    const ink = span(ghost ? 'ep-ghost' : 'ep-ink');
+    if(ghost) ink.dataset.space = '0';
+    else ink.textContent = digit;
+    el.append(ink);
+    const cells = Array.from({length:4}, () => span('ep-face',true));
+    el.append(...cells);
+    const initial = cells[(Math.round(from)%4+4)%4];
+    initial.dataset.digit = Math.round(from)%10;
+    initial.style.opacity = '1';
+    return {el,cells,from,pos:from,digit,total,dir,carried,ghost,done:false,
+      start:carried ? now : now + index * REEL.stagger};
+  }
+  function number(key,text){
+    const before = values.get(key) ?? '0', prior = active.get(key);
+    values.set(key,text);
+    if(!ready || reduce.matches || document.hidden){
+      if(prior) settle(prior);
+      return text;
+    }
+    if(text === before) return prior ? prior.el : text;
+    active.delete(key);
+    const now = performance.now();
+    const el = span('ep-number'), cols = new Map();
+    const run = {key,el,text,cols};
+    const dot = point(text);
+    let index = 0;
+    for(let i=0; i<text.length; i++){
+      if(text[i] === '.'){ el.append('.'); continue; }
+      const power = i < dot ? dot-i-1 : dot-i;
+      const col = column(prior?.cols.get(power), atPlace(before,power), +text[i], index++, now);
+      el.append(col ? col.el : text[i]);
+      if(col) cols.set(power,col);
+    }
+    // 仅有末尾小数或最高位消失时（3.5 → 3、10 → 0），将消失的位滚出。
+    if(!cols.size){
+      const leading = point(before) > dot;
+      const removed = leading ? before.slice(0,point(before)-dot) : before.slice(text.length);
+      const tail = span('ep-tail',true);
+      if(leading) tail.style.transformOrigin = 'right center';
+      if(removed.startsWith('.')) tail.dataset.space = '.';
+      for(const ch of removed.replace('.','')){
+        const col = column(null,+ch,0,0,now,true);
+        if(col){ cols.set('exit'+cols.size,col); tail.append(col.el); }
+      }
+      if(!cols.size) return text;
+      if(leading) el.prepend(tail); else el.append(tail);
+      run.exit = {el:tail,start:now};
+    }
+    active.set(key,run);
+    if(!frame) frame = requestAnimationFrame(tick);
+    return el;
+  }
+  // 每段文案只处理数值。名称中的数字、单位和分隔符原样保留。
+  function write(el,value,scope=el.id,keys=[]){
+    const text = String(value), parts = [];
+    let end = 0, i = 0;
+    for(const match of text.matchAll(/《[^》]*》|(\d+(?:\.\d+)?)/g)){
+      if(!match[1]) continue;
+      if(end < match.index) parts.push(text.slice(end,match.index));
+      parts.push(number(scope + '/' + (keys[i] ?? i), match[1]));
+      i++;
+      end = match.index + match[1].length;
+    }
+    if(end < text.length) parts.push(text.slice(end));
+    if(parts.every(p=>typeof p==='string')){
+      if(el.textContent !== text || el.childElementCount) el.textContent = text;
+    }else if(el.textContent !== text || !parts.every(p=>typeof p==='string' || p.parentNode===el)){
+      el.replaceChildren(...parts);
+    }
+  }
+  // innerHTML 整组重建的明细按业务字段关联，不能把上一行的数字滚到下一行。
+  function bind(root){
+    for(const el of root.querySelectorAll('[data-ep-number]')){
+      write(el,el.textContent,el.dataset.epNumber);
+    }
+  }
+  function inputView(input){
+    const box = input.closest('.target-input-mount');
+    const view = span('ep-input-view',true);
+    const style = getComputedStyle(input);
+    view.style.font = style.font;
+    view.style.fontSize = style.fontSize;
+    view.style.color = style.color;
+    view.style.left = (input.offsetLeft + input.parentElement.clientLeft)+'px';
+    box.append(view);
+    function sync(value=input.value){
+      view.hidden = !/^\d+(?:\.\d+)?$/.test(value) || !input.validity.valid;
+      write(view,view.hidden ? '' : value,'field/'+input.id);
+    }
+    // 保留原生输入框的光标、选区和未完成的小数；键入时即时反馈，提交后滚到新值。
+    input.addEventListener('input',event=>{
+      if(event.inputType || event.isComposing) view.hidden = true;
+      else sync();
+    });
+    input.addEventListener('change',()=>sync());
+    input.addEventListener('blur',()=>sync());
+    input.addEventListener('pointerdown',()=>{ view.hidden=true; });
+    return sync;
+  }
+  return {write,bind,inputView,start(){ ready=true; }};
+})();
+const rollText = rollingNumbers.write;
+
 /* ================= 卡片模板 ================= */
 /* 学期号 → 年级描述：第 1~6 学期依次对应 大一上 / 大一下 / 大二上 / 大二下 / 大三上 / 大三下。
    学期由导入的数据决定，超过 6 个学期时继续排到大四、大五…… */
@@ -4278,7 +4627,7 @@ function refreshTermRemoval(){
     single && `删除仅在本学期开设的 ${single} 门课程`,
     shared && `移除 ${shared} 门跨学期课程在本学期的安排，保留其他学期`
   ].filter(Boolean).join('，');
-  $('term-removal-message').textContent=`第 ${pendingTermRemoval} 学期还有 ${affected.length} 门课程，请先清空课程，再删除学期。一键清空将${detail}。`;
+  rollText($('term-removal-message'),`第 ${pendingTermRemoval} 学期还有 ${affected.length} 门课程，请先清空课程，再删除学期。一键清空将${detail}。`);
 }
 const sortedTerms = () => [...availableTerms].sort((a,b) => a-b);
 const yearLabel = year => '大' + (GRADE_CN[year - 1] || year);
@@ -4408,18 +4757,18 @@ function creditStatus(check){
 function renderIslandDetails(s,publicRequired){
   const total=s.checks.find(c=>c.key==='total');
   const rate=parseFloat(percent(s.total,GOAL.total));
-  $('island-percent').textContent=total?Math.round(rate)+'%':'—';
+  rollText($('island-percent'),total?Math.round(rate)+'%':'—');
   $('island-arc').style.strokeDashoffset=String(100-rate);
-  $('island-selected').textContent=fmt(s.total);
-  $('island-goal').textContent=total?'/ '+fmt(total.target)+' 学分':'学分';
+  rollText($('island-selected'),fmt(s.total));
+  rollText($('island-goal'),total?'/ '+fmt(total.target)+' 学分':'学分');
   const remaining=$('island-remaining');
-  remaining.textContent=!total?'总目标未设置':!total.met?creditStatus(total):
-    s.status==='met'?'全部达标':'分项目标未达标';
+  rollText(remaining,!total?'总目标未设置':!total.met?creditStatus(total):
+    s.status==='met'?'全部达标':'分项目标未达标');
   remaining.classList.toggle('met',s.status==='met');
   function group(cat,actual,required,elective,reqCount,elecCount){
     const root=$('island-'+cat);
     const goal=GOAL[cat];
-    root.querySelector('.island-subtotal').innerHTML='<b>'+fmt(actual)+'</b> / '+targetText(goal.target)+' 分';
+    root.querySelector('.island-subtotal').innerHTML='<b data-ep-number="island-'+cat+'-actual">'+fmt(actual)+'</b> / <span data-ep-number="island-'+cat+'-target">'+targetText(goal.target)+'</span> 分';
     const rows=root.querySelector('.island-breakdown');
     const items=[['必修',reqCount,required,goal.reqTarget],['选修',elecCount,elective,goal.elecTarget]];
     rows.classList.toggle('wide-values',items.some(([,count,value,target])=>
@@ -4428,12 +4777,14 @@ function renderIslandDetails(s,publicRequired){
       const gap=target==null?null:Math.max(0,Math.round(target*100)-Math.round(value*100))/100;
       const state=gap==null?' unset':gap===0?' met':'';
       const status=gap==null?'未设置':gap===0?'已达标':'差 '+fmt(gap)+' 分';
+      const id='island-'+cat+'-'+label;
       return '<div class="island-line">'+
-        '<span class="island-kind">'+label+'<small>'+count+' 门</small></span>'+
+        '<span class="island-kind">'+label+'<small data-ep-number="'+id+'-count">'+count+' 门</small></span>'+
         '<span class="island-meter" aria-hidden="true"><i style="width:'+percent(value,target)+'"></i></span>'+
-        '<span class="island-numbers"><b>'+fmt(value)+'</b> / '+(target==null?'—':fmt(target))+'</span>'+
-        '<span class="island-gap'+state+'">'+status+'</span></div>';
+        '<span class="island-numbers"><b data-ep-number="'+id+'-value">'+fmt(value)+'</b> / <span data-ep-number="'+id+'-target">'+(target==null?'—':fmt(target))+'</span></span>'+
+        '<span class="island-gap'+state+'" data-ep-number="'+id+'-gap">'+status+'</span></div>';
     }).join('');
+    rollingNumbers.bind(root);
   }
   group('public',s.pubCred,publicRequired,s.pubElecCred,s.pubReq.length,s.pubElec.length);
   group('major',s.majCred,s.reqCred,s.majElecCred,s.majReq.length,s.majElec.length);
@@ -4444,10 +4795,10 @@ function renderCreditOverview(s){
   const total=checks.get('total');
   const bar=$('p-bar');
   const width=percent(s.total,GOAL.total);
-  $('p-credit').textContent=fmt(s.total);
-  $('p-cat').textContent=s.checks.length ? `已满足 ${s.checks.filter(c=>c.met).length} / ${s.checks.length} 项已设目标` : '目标未设置';
-  $('total-credit-status').textContent=total ? creditStatus(total) : '总学分目标未设置';
-  $('total-credit-percent').textContent=total ? Math.round(parseFloat(width))+'%' : '';
+  rollText($('p-credit'),fmt(s.total));
+  rollText($('p-cat'),s.checks.length ? `已满足 ${s.checks.filter(c=>c.met).length} / ${s.checks.length} 项已设目标` : '目标未设置');
+  rollText($('total-credit-status'),total ? creditStatus(total) : '总学分目标未设置');
+  rollText($('total-credit-percent'),total ? Math.round(parseFloat(width))+'%' : '');
   bar.hidden=!total;
   bar.classList.toggle('allok',!!total?.met);
   bar.firstElementChild.style.width=width;
@@ -4455,8 +4806,8 @@ function renderCreditOverview(s){
   bar.setAttribute('aria-valuetext',fmt(s.total)+' / '+targetText(GOAL.total)+' 学分');
 
   function values(check){
-    return `<span class="credit-line-values"><span><b>${fmt(check.actual)}</b> / ${fmt(check.target)} 学分</span>
-      <span class="credit-status${check.met?' met':''}">${creditStatus(check)}</span></span>`;
+    return `<span class="credit-line-values"><span><b data-ep-number="overview-${check.key}-value">${fmt(check.actual)}</b> / <span data-ep-number="overview-${check.key}-target">${fmt(check.target)}</span> 学分</span>
+      <span class="credit-status${check.met?' met':''}" data-ep-number="overview-${check.key}-gap">${creditStatus(check)}</span></span>`;
   }
   function group(key,title){
     const subtotal=checks.get(key);
@@ -4471,6 +4822,7 @@ function renderCreditOverview(s){
   const elective=checks.get('elective');
   const electiveRow=elective ? `<section class="credit-electives"><h3>选修学分合计</h3>${values(elective)}</section>` : '';
   $('goal-checks').innerHTML=electiveRow+group('public','公共基础课')+group('major','专业课');
+  rollingNumbers.bind($('goal-checks'));
 }
 function targetText(value){ return value == null ? '未设置' : fmt(value); }
 function percent(actual,target){ return target == null ? '0%' : target === 0 ? '100%' : Math.min(100,actual/target*100)+'%'; }
@@ -4505,19 +4857,22 @@ function render({targetsApplied=false}={}){
   const poolList = activeFilters.length ? poolAll.filter(c => c.type === '必修' || !isFilteredOut(c)) : poolAll;
   const hiddenByFilter = poolAll.length - poolList.length;
   /* 各筛选器分别排除了几门（文案更清楚，例如「全英文 4 + 企业 4」） */
-  const hiddenBreak = activeFilters
-    .map(f => ({ label: f.label, n: poolAll.filter(c=>c.type==='选修'&&f.match(c)).length }))
-    .filter(x => x.n > 0)
-    .map(x => `${x.label} ${x.n}`)
+  const excluded = activeFilters
+    .map(f => ({ key:f.key, label: f.label, n: poolAll.filter(c=>c.type==='选修'&&f.match(c)).length }))
+    .filter(x => x.n > 0);
+  const hiddenBreak = excluded.map(x => `${x.label} ${x.n}`)
     .join(' + ');
   const poolSlots = expandByTerm(poolList);
   const poolBody = $('pool-body');
   poolBody.innerHTML = poolSlots.length
     ? poolSlots.map(s => cardHTML(s.c, s)).join('')
     : `<div class="pool-empty">${hiddenByFilter ? `课程已被筛选器排除 ${hiddenByFilter} 门，暂无可选课程` : '暂无待选课程，请核对已选课程与目标'}</div>`;
-  $('pool-count').textContent =
+  rollText($('pool-count'),
     `${poolList.length} 门课程 · 按学期拆成 ${poolSlots.length} 张卡` +
-    (hiddenByFilter ? `（已排除 ${hiddenByFilter} 门：${hiddenBreak}）` : '');
+    (hiddenByFilter ? `（已排除 ${hiddenByFilter} 门：${hiddenBreak}）` : ''),'pool-count',
+    ['courses','cards','hidden',...excluded.map(x=>x.key)]);
+  const emptyPool=poolBody.querySelector('.pool-empty');
+  if(emptyPool) rollText(emptyPool,emptyPool.textContent,'pool-empty');
   /* 没有任何筛选器开启时，「重置筛选」置灰 */
   $('btn-filter-reset').classList.toggle('empty', activeFilters.length === 0);
 
@@ -4536,20 +4891,22 @@ function render({targetsApplied=false}={}){
     const gap=target==null?0:Math.max(0,r1(target-actual));
     categoryBadges[cat](target==null?'目标未设置':ok?'已达标 ✓':'未达标');
     $( 'zone-'+cat).classList.toggle('ok',target!=null&&ok);
-    $( 'cred-'+cat).textContent=fmt(actual);
+    rollText($( 'cred-'+cat),fmt(actual));
     updateCreditRing($('ring-'+cat),actual,target,target!=null && actual>=target);
-    $( 'msg-'+cat).textContent=target==null?'必修已自动排入；类别目标未设置':ok?'已达到该类别目标':s.checks.filter(c=>!c.met && c.label.startsWith(cat==='public'?'公共':'专业')).map(c=>`${c.label}还差 ${fmt(c.gap)} 分`).join('；');
-    $( 'foot-'+cat).textContent=`学分小计：${fmt(actual)} 分（必修 ${fmt(cat==='public'?pubReqCredits:s.reqCred)} + 选修 ${fmt(cat==='public'?s.pubElecCred:s.elecCred)}）· 按学期排成 ${cat==='public'?pubCards:majCards} 张卡（学分只计一次）`;
+    const missing=s.checks.filter(c=>!c.met && c.label.startsWith(cat==='public'?'公共':'专业'));
+    rollText($('msg-'+cat),target==null?'必修已自动排入；类别目标未设置':ok?'已达到该类别目标':
+      missing.map(c=>`${c.label}还差 ${fmt(c.gap)} 分`).join('；'),'msg-'+cat,missing.map(c=>c.key));
+    rollText($( 'foot-'+cat),`学分小计：${fmt(actual)} 分（必修 ${fmt(cat==='public'?pubReqCredits:s.reqCred)} + 选修 ${fmt(cat==='public'?s.pubElecCred:s.elecCred)}）· 按学期排成 ${cat==='public'?pubCards:majCards} 张卡（学分只计一次）`);
   }
-  $('cnt-public').textContent=fmt(pubReqCredits);
-  $('cnt-public-elec').textContent=fmt(s.pubElecCred);
+  rollText($('cnt-public'),fmt(pubReqCredits));
+  rollText($('cnt-public-elec'),fmt(s.pubElecCred));
   $('bar-public-req').style.width=percent(pubReqCredits,GOAL.public.reqTarget);
   $('bar-public-elec').style.width=percent(s.pubElecCred,pubNeed);
   $('mini-public-req').classList.toggle('done',pubReqCredits>=GOAL.public.reqTarget);
   $('mini-public-elec').classList.toggle('done',pubNeed!=null&&s.pubElecCred>=pubNeed);
   $('btn-reset-public-elec').classList.toggle('empty',!s.pubElec.length);
-  $('cnt-req').textContent=fmt(s.reqCred);
-  $('cnt-elec').textContent=fmt(s.elecCred);
+  rollText($('cnt-req'),fmt(s.reqCred));
+  rollText($('cnt-elec'),fmt(s.elecCred));
   $('bar-req').style.width=percent(s.reqCred,GOAL.major.reqTarget);
   $('bar-elec').style.width=percent(s.elecCred,majorNeed);
   $('mini-req').classList.toggle('done',s.reqOk);
@@ -4578,11 +4935,12 @@ function render({targetsApplied=false}={}){
   updateCreditRing(stickyBar,s.total,GOAL.total,allOk);
   stickyBar.setAttribute('aria-valuetext',`${fmt(s.total)} / ${targetText(GOAL.total)} 学分；${allOk?'全部目标已达标':'尚有目标未达标'}`);
   renderIslandDetails(s,pubReqCredits);
-  $('sticky-progress-value').textContent=`${fmt(s.total)} / ${targetText(GOAL.total)} 学分`;
+  rollText($('sticky-progress-value'),`${fmt(s.total)} / ${targetText(GOAL.total)} 学分`);
 
   $('done-banner').classList.toggle('show',allOk);
-  $('bottom-hint').textContent=limitError || (s.status==='unknown'?'尚未设置学分目标，可以生成标注“目标未填写”的规划草案':
-    allOk?'已达到全部已设置目标，可以生成选课表':remainingText(s)+'；满足后才能生成选课表');
+  rollText($('bottom-hint'),limitError || (s.status==='unknown'?'尚未设置学分目标，可以生成标注“目标未填写”的规划草案':
+    allOk?'已达到全部已设置目标，可以生成选课表':remainingText(s)+'；满足后才能生成选课表'),
+    limitError?'limit':'bottom-hint',limitError?[]:s.checks.filter(c=>!c.met).map(c=>c.key));
   $('bottom-hint').classList.toggle('ok',allOk&&!limitError);
   $('btn-gen-bottom').classList.toggle('ready',ready);
   scheduleSlide?.setReady(ready);
@@ -4789,7 +5147,7 @@ function filterCourseCards(input){
   const field=input.closest('.course-search');
   const count=query ? matches.size+' 门' : '';
   const status=field.querySelector('.search-count');
-  if(status.textContent!==count) status.textContent=count;
+  if(status.textContent!==count) rollText(status,count,input.id);
   field.querySelector('.search-clear').hidden=!input.value;
   const empty=body.querySelector('.course-search-empty');
   if(query && cards.length && !matches.size){
@@ -5338,7 +5696,7 @@ function showCreditNotice(title, detail, selectionIssue=false){
   notice.classList.toggle('selection-issue',selectionIssue);
   notice.querySelector('.credit-check').textContent=selectionIssue?'!':'✓';
   $('credit-notice-title').textContent=title;
-  $('credit-notice-detail').textContent=detail;
+  rollText($('credit-notice-detail'),detail);
   setCreditNoticeVisible(true);
   creditNoticeTimer=setTimeout(hideCreditNotice, 4600);
 }
@@ -5434,8 +5792,8 @@ function buildScheduleHTML(total){
     const entries = rows.length
       ? `<div class="cell-list${rows.length > 1 ? ' reorderable' : ''}" data-term="${term}" role="group" aria-label="${label}">${rows.map(scheduleCourseEntry).join('')}</div>`
       : '<span class="cell-empty">本学期无课程</span>';
-    return `<td colspan="${colspan}"><div class="cell-head"><span>${label}</span><span class="cell-count">${list.length} 门</span>
-      <span class="term-total">学分小计 <b>${fmt(units / 100)} 分</b></span></div>${entries}</td>`;
+    return `<td colspan="${colspan}"><div class="cell-head"><span>${label}</span><span class="cell-count" data-ep-number="term-${term}-count">${list.length} 门</span>
+      <span class="term-total">学分小计 <b data-ep-number="term-${term}-credits">${fmt(units / 100)} 分</b></span></div>${entries}</td>`;
   }
 
   let html = '<thead><tr><th class="corner" scope="col">年级</th><th scope="col">上学期</th><th scope="col">下学期</th></tr></thead><tbody>';
@@ -5445,14 +5803,14 @@ function buildScheduleHTML(total){
     const t = year * 2 - 1;
     const grade = yearLabel(year);
     const yearUnits = (termUnits.get(t) || 0) + (termUnits.get(t + 1) || 0);
-    html += `<tr><th class="rowhead" scope="row"><span>${grade}</span><small class="year-total">学年合计<b>${fmt(yearUnits / 100)} 分</b></small></th>
+    html += `<tr><th class="rowhead" scope="row"><span>${grade}</span><small class="year-total">学年合计<b data-ep-number="year-${year}-credits">${fmt(yearUnits / 100)} 分</b></small></th>
       ${semester(t, `第 ${t} 学期`)}${semester(t + 1, `第 ${t + 1} 学期`)}</tr>`;
   }
   if (byTerm.has(0)) html += `<tr><th class="rowhead" scope="row">待定</th>${semester(0, '未指定学期', 2)}</tr>`;
   const notes = [];
   if (placed.some(course => course.cat === 'both')) notes.push('双类别课程分两行显示，门数和学分只计一次。');
   if (slots.some(slot => slot.count > 1)) notes.push('跨学期课程的学分计入首次开设的学期。');
-  html += `</tbody><tfoot><tr><td colspan="3"><div class="schedule-grand">学分总计<strong>${fmt(total)} 学分</strong></div>${notes.length ? '<p class="schedule-count-note">' + notes.join('') + '</p>' : ''}</td></tr></tfoot>`;
+  html += `</tbody><tfoot><tr><td colspan="3"><div class="schedule-grand">学分总计<strong data-ep-number="schedule-grand">${fmt(total)} 学分</strong></div>${notes.length ? '<p class="schedule-count-note">' + notes.join('') + '</p>' : ''}</td></tr></tfoot>`;
   const coverage = terms.length === terms.at(-1) ? `覆盖第 1–${terms.length} 学期` : `共 ${terms.length} 个学期`;
   return { html, courseCount: placed.length, slots: slots.length, coverage };
 }
@@ -5521,8 +5879,8 @@ function openSchedule(useStripes){
   const c = compute();
   const { html, courseCount, slots, coverage } = buildScheduleHTML(c.total);
   $('schedule-table').innerHTML = html;
-  $('schedule-sub').textContent =
-    `${c.status==='unknown'?'规划草案 · 目标未填写':'已达到全部已设置的学分目标'} · 共 ${courseCount} 门课程（按学期拆成 ${slots} 张课次）· 合计 ${fmt(c.total)} 学分 · ${coverage}`;
+  rollingNumbers.bind($('schedule-table'));
+  rollText($('schedule-sub'),`${c.status==='unknown'?'规划草案 · 目标未填写':'已达到全部已设置的学分目标'} · 共 ${courseCount} 门课程（按学期拆成 ${slots} 张课次）· 合计 ${fmt(c.total)} 学分 · ${coverage}`);
 
   const el = $('schedule');
   el.classList.toggle('stripe-fallback', useStripes);
@@ -5768,7 +6126,7 @@ function toast(msg, isError=false){
     showCreditNotice('选课提醒', msg, true);
     return;
   }
-  t.textContent = msg;
+  rollText(t,msg,'toast');
   t.classList.add('show');
   toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
 }
@@ -5784,14 +6142,14 @@ function applyGoal(){
   $('title-pool').textContent='选课池';
   $('rule-pick-label').textContent='公共与专业选修课';
   $('rule-elective-limit').textContent=`每学期最多选 ${MAX_ELECTIVES_PER_TERM} 门选修课，公共与专业选修合计，跨学期选修课在每个开设学期各占 1 门`;
-  $('rule-targets').textContent=`目标：总学分 ${targetText(GOAL.total)}；选修合计 ${targetText(GOAL.elective)}；公共基础课 ${targetText(p.target)}；专业课 ${targetText(m.target)}（空白目标不参与达标判断）`;
-  $('goal-total').textContent=targetText(GOAL.total);
-  $('goal-public').textContent=targetText(p.target);
-  $('goal-major').textContent=targetText(m.target);
-  $('goal-public-count').textContent=fmt(p.reqTarget);
-  $('goal-public-elec').textContent=fmt(p.elecTarget);
-  $('goal-major-elec').textContent=fmt(m.elecTarget);
-  $('goal-req-count').textContent=fmt(m.reqTarget);
+  rollText($('rule-targets'),`目标：总学分 ${targetText(GOAL.total)}；选修合计 ${targetText(GOAL.elective)}；公共基础课 ${targetText(p.target)}；专业课 ${targetText(m.target)}（空白目标不参与达标判断）`);
+  rollText($('goal-total'),targetText(GOAL.total));
+  rollText($('goal-public'),targetText(p.target));
+  rollText($('goal-major'),targetText(m.target));
+  rollText($('goal-public-count'),fmt(p.reqTarget));
+  rollText($('goal-public-elec'),fmt(p.elecTarget));
+  rollText($('goal-major-elec'),fmt(m.elecTarget));
+  rollText($('goal-req-count'),fmt(m.reqTarget));
   $('body-major').setAttribute('data-ph','把专业选修课拖到这里');
   document.title=`${PLAN_NAME} · 选课学分规划`;
 }
@@ -5837,10 +6195,11 @@ if(INJECTED && !IS_OFFLINE) history.replaceState(null, '', '/planner');
 function setupEditors(){
   const keys=['public','major'];
   ScheduleSlide.mountTargetApply($('target-apply-mount'));
-  const targetInputs = new Map();
+  const targetInputs = new Map(), targetViews = new Map();
   for(const mount of $('target-form').querySelectorAll('.target-input-mount')){
     const id=mount.querySelector('input').id;
     targetInputs.set(id,ScheduleSlide.mountGlassInput(mount));
+    targetViews.set(id,rollingNumbers.inputView($(id)));
   }
   function readTarget(cat,kind){
     const raw=String($(`target-${cat}-${kind}`).value).trim(),n=Number(raw);
@@ -5856,13 +6215,15 @@ function setupEditors(){
     const req=keys.map(cat=>readTarget(cat,'req')),elec=keys.map(cat=>readTarget(cat,'elec'));
     const show=values=>values.some(v=>v===null)?'请填写有效学分':fmt(values.reduce((sum,n)=>sum+n,0));
     for (const [id,values] of [['target-total',[...req,...elec]], ['target-elective',elec]]){
-      $(id).value=show(values);
+      rollText($(id),show(values));
     }
   }
   const syncInputs=()=>{
     keys.forEach(cat=>['req','elec'].forEach(kind=>{
       const input=$(`target-${cat}-${kind}`);
-      targetInputs.get(input.id).setValue(String(GOAL[cat][kind+'Target']));
+      const next=String(GOAL[cat][kind+'Target']);
+      targetInputs.get(input.id).setValue(next);
+      targetViews.get(input.id)(next);
       input.classList.remove('target-invalid');
       input.removeAttribute('aria-invalid');
     }));
@@ -5973,7 +6334,7 @@ function setupEditors(){
   ScheduleSlide.mountCreditLens(creditSlider);
   function showSliderCredit(){
     const credit=creditSlider.value;
-    $('course-credit-value').textContent=credit+' 分';
+    rollText($('course-credit-value'),credit+' 分');
     creditSlider.setAttribute('aria-valuetext',credit+' 学分');
     creditSlider.style.setProperty('--credit-fill',percent(Number(credit),Number(creditSlider.max)));
   }
@@ -6085,7 +6446,7 @@ function setupEditors(){
     lastMovedId=null;
     render();
     $('course-status').classList.remove('error');
-    $('course-status').textContent=count ? `已重置：删除 ${count} 门手动添加课程，当前填写内容已保留。` : '没有需要重置的手动添加课程。';
+    rollText($('course-status'),count ? `已重置：删除 ${count} 门手动添加课程，当前填写内容已保留。` : '没有需要重置的手动添加课程。');
   });
   function addManualCourse(toPool){
     const button = $(toPool ? 'course-add-pool' : 'course-add');
@@ -6110,7 +6471,7 @@ function setupEditors(){
     if (error){
       setCourseFieldShake(courseFields.term,true);
       status.classList.add('error');
-      status.textContent = error;
+      rollText(status,error,'course-error');
       toast(error, true);
       return;
     }
@@ -6146,6 +6507,7 @@ setupSchedule();
 setupEditors();
 setupFieldBounce();
 render();
+rollingNumbers.start();
 if (INJECTED?.offline){
   const error = electiveLimitError();
   if (error) toast(error, true);
