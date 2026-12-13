@@ -33,6 +33,13 @@
   /* 关闭双击放大，保留原生滚动、双指缩放和控件自己的手势规则。 */
   *{box-sizing:border-box;touch-action:manipulation;}
   html,body{margin:0;padding:0;}
+  /* 页面展示文字不可选中，输入框保留原生选择和长按编辑菜单。 */
+  html,body,body *{
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  }
+  body :is(input:not([type]),input[type="text"],input[type="search"],input[type="number"],textarea):not(:disabled,[readonly]){
+    -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;
+  }
   body{
     background:var(--bg);
     color:var(--text);
@@ -9288,6 +9295,28 @@ function setupEditors(){
   $('course-add').addEventListener('click',()=>addManualCourse(false));
   $('course-add-pool').addEventListener('click',()=>addManualCourse(true));
 }
+
+/* 动态创建的编辑框和搜索框也使用浏览器原生的复制、剪切和粘贴。 */
+(function restrictPageCopy(){
+  const fields=':is(input:not([type]),input[type="text"],input[type="search"],input[type="number"],textarea):not(:disabled,[readonly])';
+  function inTextField(event){
+    let target=event.target;
+    // 个别浏览器把输入框的剪贴板事件发往文档。页面有独立选区时不作此回退。
+    if(target===document || target===document.body || target===document.documentElement){
+      if(!window.getSelection()?.isCollapsed) return false;
+      target=document.activeElement;
+    }
+    return target instanceof Element && target.matches(fields);
+  }
+  function protect(event){
+    if(!inTextField(event)) event.preventDefault();
+  }
+  for(const type of ['copy','cut','selectstart']) document.addEventListener(type,protect,true);
+  document.addEventListener('keydown',event=>{
+    if(event.isComposing || event.altKey || event.shiftKey || !(event.ctrlKey || event.metaKey)) return;
+    if(/^(a|c|x|insert)$/i.test(event.key)) protect(event);
+  },true);
+})();
 
 /* ================= 启动 ================= */
 ScheduleSlide.mountHeaderGlass();
