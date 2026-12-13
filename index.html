@@ -1187,13 +1187,8 @@
   #course-both + .course-check-cap{border-radius:50%;}
   #course-ignore-limit + .course-check-cap{border-radius:5.3px;}
   #course-form .course-limit-label:has(#course-ignore-limit:disabled),#course-ignore-limit:disabled{cursor:not-allowed;}
-  #course-ignore-limit:disabled ~ .limit-copy{
-    color:#8691a1;text-decoration:line-through;text-decoration-thickness:1.3px;
-  }
-  #course-ignore-limit:disabled + .course-check-cap{filter:grayscale(1);opacity:.58;}
-  #course-ignore-limit:disabled + .course-check-cap::after{
-    content:"";position:absolute;width:12px;height:2px;left:5px;top:10px;border-radius:2px;background:#556578;
-  }
+  #course-ignore-limit:disabled ~ .limit-copy{color:#808b9b;}
+  #course-ignore-limit:disabled + .course-check-cap{filter:grayscale(1);opacity:.76;}
   @media(prefers-reduced-motion:no-preference){
     #course-ignore-limit ~ .limit-copy{transition:color .2s;}
     #course-ignore-limit + .course-check-cap{transition:opacity .2s,filter .2s;}
@@ -2238,7 +2233,7 @@
       <fieldset id="course-term-group" class="course-options term-options" aria-describedby="semester-help course-term-error"><legend>开设学期（可多选）</legend><div class="choice-list"></div><span id="course-term-error" class="field-error" hidden="">请至少选择一个学期。</span>
         <div id="term-removal" hidden=""><p id="term-removal-message" role="status" tabindex="-1"></p><span id="term-clear-mount"></span></div>
       </fieldset>
-    </div><div class="edit-actions course-actions"><button id="course-add" data-glass-host="" class="course-liquid-button gen-btn" type="button">直接添加课程</button><button id="course-clear" data-glass-host="" class="course-liquid-button reset danger-outline" type="button" title="只清空当前表单，不影响已添加课程">清除当前填写</button><button id="course-add-pool" data-glass-host="" class="course-liquid-button gen-btn" type="button">添加进选课池</button><span id="term-help" class="edit-status"><span id="semester-help">至少选择一个学期，跨学期课程的学分只计一次。</span><span id="limit-help">仅选修课可勾选「无视选课数量限制」，勾选后本次添加的课程不占选修名额。</span></span><span id="course-status" class="edit-status" role="status"></span></div></form>
+    </div><div class="edit-actions course-actions"><button id="course-add" data-glass-host="" class="course-liquid-button gen-btn" type="button">直接添加课程</button><button id="course-clear" data-glass-host="" class="course-liquid-button reset danger-outline" type="button" title="只清空当前表单，不影响已添加课程">清除当前填写</button><button id="course-add-pool" data-glass-host="" class="course-liquid-button gen-btn" type="button">添加进选课池</button><span id="term-help" class="edit-status"><span id="semester-help">至少选择一个学期，跨学期课程的学分只计一次。</span><span id="limit-help">必修课不占选修名额，系统会自动勾选并锁定此项。选修课可自行勾选，勾选后不占名额。</span></span><span id="course-status" class="edit-status" role="status"></span></div></form>
   </section>
   <!-- 页面最底部：生成选课表 -->
   <div class="bottom-actions">
@@ -5145,14 +5140,20 @@ B.globalAlpha=a,B.fillStyle=m,B.fillRect(-L,-M,f+2*L,d+M+O),B.globalAlpha=1,B.fo
   return ()=>root.render((0,Ue.jsx)(kA,{input}));
 }),i=Array.from(e.querySelectorAll(".course-switch-mount"),u=>{let f=u.closest("fieldset"),[d,c]=f.querySelectorAll('input[type="radio"]'),m=getComputedStyle(f),x=m.getPropertyValue("--switch-left").trim(),S=m.getPropertyValue("--switch-right").trim(),R="\u5207\u6362"+f.querySelector("legend").textContent,v=(0,Oa.createRoot)(u),h=g=>(g?c:d).click();return()=>v.render((0,Ue.jsx)(dE,{checked:c.checked,disabled:c.disabled,onChange:h,label:"",controlLabel:R,size:"md",color:S,offColor:x}))});const limit=e.querySelector("#course-ignore-limit");
 const elective=e.querySelector('[name="course-type"][value="选修"]');
+const required=e.querySelector('[name="course-type"][value="必修"]');
+// 必修的自动勾选只表示不占名额，切回选修时恢复本次填写的手动选择。
+let electiveChoice=elective.checked && limit.checked;
+limit.addEventListener("change",()=>{
+  if(elective.checked && !limit.disabled) electiveChoice=limit.checked;
+});
 function s(){
   for(let u of l)u.disabled=a.checked;
   limit.disabled=!elective.checked;
-  if(limit.disabled)limit.checked=false;
+  limit.checked=required.checked || (elective.checked && electiveChoice);
   for(const draw of r)draw();
   for(let u of i)u();
 }
-return s(),e.addEventListener("change",u=>{u.target.matches('[name^="course-"]')&&s()}),mg().then(()=>e.classList.add("course-glass-caps-ready")).catch(()=>{}),{clearInputs(){t.clear()},refreshChoices:s}}function mountKeywordGlass(host,toggle=false){
+return s(),e.addEventListener("change",u=>{u.target.matches('[name^="course-"]')&&s()}),mg().then(()=>e.classList.add("course-glass-caps-ready")).catch(()=>{}),{clearInputs(){t.clear();electiveChoice=false;s()},refreshChoices:s}}function mountKeywordGlass(host,toggle=false){
   const root=(0,oi.createRoot)(document.createDocumentFragment());
   const create=host.id==="keyword-create";
   root.render((0,Yd.createPortal)((0,La.jsx)(ra,{
@@ -9137,8 +9138,6 @@ function setupEditors(){
   function clearManualInputs(){
     courseControls.clearInputs();
     manualTags.set();
-    $('course-ignore-limit').checked=false;
-    courseControls.refreshChoices();
     creditSlider.value=creditSlider.defaultValue;
     creditSlider.dispatchEvent(new Event('input',{bubbles:true}));
   }
