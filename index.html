@@ -1887,7 +1887,7 @@
     .target-field-head .target-clear{height:30px;font-size:12px;padding-inline:8px;}
     .target-fields .ce-step{padding:2px;}
     .target-input-mount{container-type:inline-size;}
-    .target-input-mount[data-long-value] :is(input,.ep-input-view){
+    .target-input-mount[data-long-value] input{
       letter-spacing:clamp(-1.65px,calc((100cqi - 69px) / 7),0px);
     }
     .target-fields .ce-step button{width:32px;}
@@ -1950,24 +1950,13 @@
   .ep-tail{display:inline-block;white-space:nowrap;transform-origin:left center;}
   .ep-tail::before,.ep-ghost::before{content:attr(data-space);}
   .ep-ghost::before{visibility:hidden;}
-  /* 输入值和滚动层共用字形设置。Safari 的 font 简写可能丢失字重。 */
-  #target-form .target-input-mount :is(input,.ep-input-view){
+  /* 调节项直接显示输入值，合计框沿用数字动画。 */
+  #target-form .target-input-mount input{
     font:inherit;font-size:16px;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums;
-  }
-  .ep-input-view :is(.ep-number,.ep-column,.ep-face),.ep-input-view .ep-face::before{font-weight:inherit;}
-  .ep-input-view{
-    display:none;position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;white-space:nowrap;
-    pointer-events:none;user-select:none;-webkit-user-select:none;
-  }
-  @media screen and (prefers-reduced-motion:no-preference){
-    #target-form .target-input-mount:has(.ep-input-view:not([hidden]) .ep-column) input{
-      -webkit-text-fill-color:transparent;color:transparent;caret-color:#1e293b;
-    }
-    .ep-input-view:not([hidden]):has(.ep-column){display:flex;}
   }
   @media print,(prefers-reduced-motion:reduce){
     .ep-ink{opacity:1!important;}
-    .ep-face,.ep-tail,.ep-input-view{display:none!important;}
+    .ep-face,.ep-tail{display:none!important;}
   }
 
   #target-form input.target-invalid{color:#b91c1c;}
@@ -5689,32 +5678,7 @@ const rollingNumbers = (() => {
       write(el,el.textContent,el.dataset.epNumber);
     }
   }
-  function inputView(input){
-    const box = input.closest('.target-input-mount');
-    const view = span('ep-input-view',true);
-    box.append(view);
-    function fitNumber(value){
-      box.toggleAttribute('data-long-value',value.length>=6);
-    }
-    function sync(value=input.value){
-      fitNumber(value);
-      view.hidden = !/^\d+(?:\.\d+)?$/.test(value) || !input.validity.valid;
-      write(view,view.hidden ? '' : value,'field/'+input.id);
-    }
-    // 保留原生输入框的光标、选区和未完成的小数；键入时即时反馈，提交后滚到新值。
-    input.addEventListener('input',event=>{
-      if(event.inputType || event.isComposing){
-        fitNumber(input.value);
-        view.hidden=true;
-      }
-      else sync();
-    });
-    input.addEventListener('change',()=>sync());
-    input.addEventListener('blur',()=>sync());
-    input.addEventListener('pointerdown',()=>{ view.hidden=true; });
-    return sync;
-  }
-  return {write,bind,inputView,start(){ ready=true; }};
+  return {write,bind,start(){ ready=true; }};
 })();
 const rollText = rollingNumbers.write;
 
@@ -6476,7 +6440,7 @@ function render({targetsApplied=false,from=null,drop=null,editId=null}={}){
   const ready=allOk&&!limitError;
   const warning=$('term-limit-warning');
   warning.hidden=!limitError;
-  rollText(warning,limitError);
+  if(warning.textContent!==limitError) warning.textContent=limitError;
   if(targetsApplied && limitError){
     showCreditNotice('已应用新目标，部分学期超限',limitError,true);
   }else if(targetsApplied || (ready&&!prevAllOk)){
@@ -8981,7 +8945,6 @@ function setupEditors(){
   const {public:pub,major}=INITIAL_TARGETS;
   $('target-intro').textContent=`初始目标为公共必修 ${fmt(pub.req)}、公共选修 ${fmt(pub.elec)}、专业必修 ${fmt(major.req)}、专业选修 ${fmt(major.elec)} 学分。每学期选修课上限默认为 ${INITIAL_TARGETS.electiveLimit} 门。`;
   ScheduleSlide.mountTargetApply($('target-apply-mount'));
-  const targetViews=new Map();
   const limitInput=$('target-term-limit');
   const readLimit=()=>validTermLimit(limitInput.valueAsNumber)?limitInput.valueAsNumber:null;
   $('term-limit-reset').addEventListener('click',()=>{
@@ -8990,7 +8953,6 @@ function setupEditors(){
   });
   for(const field of $('target-form').querySelectorAll('.target-fields .course-field')){
     const input=field.querySelector('.target-input-mount input');
-    targetViews.set(input.id,rollingNumbers.inputView(input));
     setupCreditStepper(input);
     field.querySelector('.target-clear')?.addEventListener('click',()=>{
       input.value='';
@@ -9003,6 +8965,7 @@ function setupEditors(){
     return raw!=='' && Number.isFinite(n) && n>=0 && n<=100000 && Number.isInteger(n*2) ? n : null;
   }
   function markInput(input,valid){
+    input.closest('.target-input-mount').toggleAttribute('data-long-value',input.value.length>=6);
     input.classList.toggle('target-invalid',!valid);
     if(valid)input.removeAttribute('aria-invalid');else input.setAttribute('aria-invalid','true');
     return valid;
@@ -9029,14 +8992,10 @@ function setupEditors(){
   const syncInputs=()=>{
     keys.forEach(cat=>['req','elec'].forEach(kind=>{
       const input=$(`target-${cat}-${kind}`);
-      const next=String(GOAL[cat][kind+'Target']);
-      input.value=next;
-      targetViews.get(input.id)(next);
-      input.classList.remove('target-invalid');
-      input.removeAttribute('aria-invalid');
+      input.value=String(GOAL[cat][kind+'Target']);
+      markInput(input,true);
     }));
     limitInput.value=String(GOAL.electiveLimit);
-    targetViews.get(limitInput.id)(limitInput.value);
     markInput(limitInput,true);
     updateTargetSummary();
   };
