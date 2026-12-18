@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>物联网应用技术（中外合办）· 选课学分规划</title>
+<title>物联网应用技术（中外合办） · 选课学分规划</title>
 <style>
   :root{
     --bg:#f4f6fb;
@@ -1620,7 +1620,7 @@
       backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);}
   }
   .cm-items{position:relative;display:grid;gap:1px;transform-origin:center;}
-  .cm-items::after{content:"";position:absolute;height:1px;left:13px;right:13px;top:calc(50% - .5px);background:#26374b1a;}
+  .cm-items button+button::before{content:"";position:absolute;height:1px;left:13px;right:13px;top:-1px;background:#26374b1a;pointer-events:none;}
   .cm-items button{
     position:relative;display:flex;gap:12px;align-items:center;justify-content:flex-start;
     height:46px;min-width:0;padding:0 15px;background:none;color:inherit;border:none;
@@ -1974,9 +1974,7 @@
         <h1 class="page-title" id="page-title">物联网应用技术（中外合办）</h1>
         <p class="page-sub" id="page-subtitle">选课规划表</p>
       </div>
-      <button id="btn-edit-plan" type="button" class="header-liquid" data-glass-host="" data-glass-isolated=""
-        aria-label="编辑专业名称和副标题" title="编辑专业名称和副标题" aria-haspopup="dialog"
-        aria-controls="edit-plan-dialog" aria-expanded="false"><span aria-hidden="true">🖊️</span></button>
+      <button id="btn-edit-plan" type="button" class="header-liquid" data-glass-host="" data-glass-isolated="" aria-label="编辑专业名称和副标题" title="编辑专业名称和副标题" aria-haspopup="dialog" aria-controls="edit-plan-dialog" aria-expanded="false"><span aria-hidden="true">🖊️</span></button>
     </div>
     <div class="page-head-actions">
       <a class="gh-btn header-liquid" data-glass-host="" id="btn-github" href="https://github.com/AkariYueChan/EnoughPoints" target="_blank" rel="noopener noreferrer" title="在 GitHub 上查看这个项目（新标签页打开）">
@@ -2061,13 +2059,13 @@
         </div>
         <div class="ce-step">
           <button type="button" data-step="-1" aria-label="每学期选修课上限减少 1 门" aria-controls="target-term-limit">−</button>
-          <div class="target-input-mount"><input id="target-term-limit" type="number" inputmode="numeric" min="0" max="100000" step="1" required aria-describedby="term-limit-scope target-summary-help term-limit-warning"></div>
+          <div class="target-input-mount"><input id="target-term-limit" type="number" inputmode="numeric" min="0" max="100000" step="1" required="" aria-describedby="term-limit-scope target-summary-help term-limit-warning"></div>
           <button type="button" data-step="1" aria-label="每学期选修课上限增加 1 门" aria-controls="target-term-limit">+</button>
         </div>
         <button id="term-limit-reset" class="mini-btn pool-reset-glass category-reset" type="button" data-glass-host="" aria-controls="target-term-limit" aria-label="恢复每学期选修课初始上限">↺ 重置</button>
       </div>
     </div>
-    <p id="term-limit-warning" role="status" hidden></p>
+    <p id="term-limit-warning" role="status" hidden=""></p>
     <div class="edit-grid target-summary">
       <div class="target-summary-card">
         <span id="target-total-label">总学分<span class="goal-sum-note">（自动合计）</span></span>
@@ -2101,16 +2099,13 @@
       <div id="goal-checks" class="goal-checks" aria-label="各项学分目标达标情况" aria-live="polite"></div>
     </div>
     <div class="topbar-actions" id="plan-actions" role="toolbar" aria-label="课程操作" data-glass-host="" data-glass-isolated="">
-      <button id="btn-delete-all" type="button" tabindex="-1"
-        aria-label="删除所有课程" aria-haspopup="dialog" aria-controls="delete-all-dialog" aria-expanded="false">
+      <button id="btn-delete-all" type="button" tabindex="-1" aria-label="删除所有课程" aria-haspopup="dialog" aria-controls="delete-all-dialog" aria-expanded="false">
         <span class="delete-word" aria-hidden="true">删除所有课程</span>
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 6h17M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 6l.9 13a2 2 0 0 0 2 2h6.2a2 2 0 0 0 2-2L18 6M10 10v7m4-7v7"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 6h17M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 6l.9 13a2 2 0 0 0 2 2h6.2a2 2 0 0 0 2-2L18 6M10 10v7m4-7v7"></path></svg>
       </button>
       <span class="topbar-divider" aria-hidden="true"></span>
       <button id="btn-reset" type="button" aria-haspopup="dialog" aria-controls="reset-confirm" aria-expanded="false">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 4.5v5h5M4 9a8 8 0 1 1 .8 8"/></svg>重置全部</button>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 4.5v5h5M4 9a8 8 0 1 1 .8 8"></path></svg>重置全部</button>
     </div>
   </div>
 
@@ -2126,8 +2121,8 @@
         </div>
         <span class="zh-msg" id="msg-public"></span>
         <div class="zone-actions" role="group" id="actions-public" aria-label="公共基础课操作">
-          <button class="search-trigger" data-glass-host="" data-glass-isolated="" type="button" id="search-public-trigger" aria-label="搜索公共基础课" aria-haspopup="dialog" aria-controls="search-public-dialog" aria-expanded="false" title="搜索公共基础课"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.15 5.15"/></svg><span class="search-word" aria-hidden="true">搜索</span></button>
-          <button class="category-clear" type="button" id="btn-reset-public-elec" data-glass-host="" data-glass-isolated="" title="将公共基础课的已选选修课退回选课池，含同时属于两类的课程" aria-label="重置公共基础课选修"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5v5h5M4 9a8 8 0 1 1 .8 8"/></svg><span>重置</span></button>
+          <button class="search-trigger" data-glass-host="" data-glass-isolated="" type="button" id="search-public-trigger" aria-label="搜索公共基础课" aria-haspopup="dialog" aria-controls="search-public-dialog" aria-expanded="false" title="搜索公共基础课"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"></circle><path d="m16 16 5.15 5.15"></path></svg><span class="search-word" aria-hidden="true">搜索</span></button>
+          <button class="category-clear" type="button" id="btn-reset-public-elec" data-glass-host="" data-glass-isolated="" title="将公共基础课的已选选修课退回选课池，含同时属于两类的课程" aria-label="重置公共基础课选修"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5v5h5M4 9a8 8 0 1 1 .8 8"></path></svg><span>重置</span></button>
         </div>
         <div class="zh-stats">
           <span class="mini category-total" id="total-public">
@@ -2162,8 +2157,8 @@
         </div>
         <span class="zh-msg" id="msg-major"></span>
         <div class="zone-actions" role="group" id="actions-major" aria-label="专业课操作">
-          <button class="search-trigger" data-glass-host="" data-glass-isolated="" type="button" id="search-major-trigger" aria-label="搜索专业课" aria-haspopup="dialog" aria-controls="search-major-dialog" aria-expanded="false" title="搜索专业课"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.15 5.15"/></svg><span class="search-word" aria-hidden="true">搜索</span></button>
-          <button class="category-clear" type="button" id="btn-reset-elec" data-glass-host="" data-glass-isolated="" title="将专业课的已选选修课退回选课池，含同时属于两类的课程" aria-label="重置专业课选修"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5v5h5M4 9a8 8 0 1 1 .8 8"/></svg><span>重置</span></button>
+          <button class="search-trigger" data-glass-host="" data-glass-isolated="" type="button" id="search-major-trigger" aria-label="搜索专业课" aria-haspopup="dialog" aria-controls="search-major-dialog" aria-expanded="false" title="搜索专业课"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"></circle><path d="m16 16 5.15 5.15"></path></svg><span class="search-word" aria-hidden="true">搜索</span></button>
+          <button class="category-clear" type="button" id="btn-reset-elec" data-glass-host="" data-glass-isolated="" title="将专业课的已选选修课退回选课池，含同时属于两类的课程" aria-label="重置专业课选修"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5v5h5M4 9a8 8 0 1 1 .8 8"></path></svg><span>重置</span></button>
         </div>
         <div class="zh-stats">
           <span class="mini category-total" id="total-major">
@@ -2203,13 +2198,13 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
             <input type="search" id="search-pool" placeholder="搜索选课池课程" aria-label="搜索选课池课程" aria-controls="pool-body" autocomplete="off" spellcheck="false" enterkeyhint="search">
             <span class="search-count" role="status" aria-live="polite"></span>
-            <button type="button" class="search-clear" aria-label="清除选课池课程搜索" hidden>×</button>
+            <button type="button" class="search-clear" aria-label="清除选课池课程搜索" hidden="">×</button>
           </div>
     <div class="pool-tools">
       <button class="pool-filter" type="button" id="btn-exclude-en" aria-pressed="false" data-glass-host="" title="开启后不显示名称含「全英文」的选修课，已选中的会一并退课（必修课不受影响）">排除全英文授课</button>
       <button class="pool-filter" type="button" id="btn-exclude-com" aria-pressed="false" data-glass-host="" title="开启后不显示名称含「企业」的选修课，已选中的会一并退课（必修课不受影响）">排除企业课程</button>
       <button id="btn-filter-custom" type="button" data-glass-host="" data-glass-isolated="" aria-haspopup="dialog" aria-controls="custom-filter-dialog" aria-expanded="false">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"></path><circle cx="9" cy="7" r="3"></circle><circle cx="15" cy="17" r="3"></circle></svg>
         自定义筛选
       </button>
       <div id="custom-filter-list" role="group" aria-label="自定义筛选器"></div>
@@ -2250,34 +2245,32 @@
 </div>
 
 <div id="sticky-progress" class="sticky-progress" aria-hidden="true">
-  <button id="island-nav" class="island-action" type="button" data-glass-host="" tabindex="-1"
-    aria-controls="island-details" aria-expanded="false" aria-keyshortcuts="ArrowDown"
-    aria-label="学分进度导航，单击前往底部，双击返回顶部，长按或按向下键查看学分明细" title="单击前往底部，双击返回顶部，长按查看学分明细"></button>
+  <button id="island-nav" class="island-action" type="button" data-glass-host="" tabindex="-1" aria-controls="island-details" aria-expanded="false" aria-keyshortcuts="ArrowDown" aria-label="学分进度导航，单击前往底部，双击返回顶部，长按或按向下键查看学分明细" title="单击前往底部，双击返回顶部，长按查看学分明细"></button>
   <svg id="sticky-progress-bar" viewBox="0 0 32 32" role="progressbar" aria-label="总学分及分类进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <defs>
       <linearGradient id="island-ink-public" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#68caff"/><stop offset="1" stop-color="#0877e6"/>
+        <stop offset="0" stop-color="#68caff"></stop><stop offset="1" stop-color="#0877e6"></stop>
       </linearGradient>
       <linearGradient id="island-ink-major" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#c1a2ff"/><stop offset="1" stop-color="#7948df"/>
+        <stop offset="0" stop-color="#c1a2ff"></stop><stop offset="1" stop-color="#7948df"></stop>
       </linearGradient>
-      <clipPath id="island-clip-public"><path d="M15.2 5.03a11 11 0 0 0 0 21.94Z"/></clipPath>
-      <clipPath id="island-clip-major"><path d="M16.8 5.03a11 11 0 0 1 0 21.94Z"/></clipPath>
+      <clipPath id="island-clip-public"><path d="M15.2 5.03a11 11 0 0 0 0 21.94Z"></path></clipPath>
+      <clipPath id="island-clip-major"><path d="M16.8 5.03a11 11 0 0 1 0 21.94Z"></path></clipPath>
     </defs>
     <circle class="island-ring-track" cx="16" cy="16" r="14.1"></circle>
     <circle class="island-ring-value" cx="16" cy="16" r="14.1" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 16 16)"></circle>
     <g aria-hidden="true" clip-path="url(#island-clip-public)">
-      <rect x="5" y="5" width="11" height="22" fill="#cfe8fa"/>
-      <rect id="island-fill-public" class="island-credit-fill" x="5" y="5" width="11" height="22" fill="url(#island-ink-public)"/>
+      <rect x="5" y="5" width="11" height="22" fill="#cfe8fa"></rect>
+      <rect id="island-fill-public" class="island-credit-fill" x="5" y="5" width="11" height="22" fill="url(#island-ink-public)"></rect>
     </g>
     <g aria-hidden="true" clip-path="url(#island-clip-major)">
-      <rect x="16" y="5" width="11" height="22" fill="#e7ddfa"/>
-      <rect id="island-fill-major" class="island-credit-fill" x="16" y="5" width="11" height="22" fill="url(#island-ink-major)"/>
+      <rect x="16" y="5" width="11" height="22" fill="#e7ddfa"></rect>
+      <rect id="island-fill-major" class="island-credit-fill" x="16" y="5" width="11" height="22" fill="url(#island-ink-major)"></rect>
     </g>
   </svg>
   <span class="sticky-progress-label">总进度</span>
   <span id="sticky-progress-value" class="sticky-progress-value"></span>
-  <section id="island-details" class="island-details" aria-label="学分选择明细" aria-hidden="true" inert data-glass-skip="">
+  <section id="island-details" class="island-details" aria-label="学分选择明细" aria-hidden="true" inert="" data-glass-skip="">
     <div class="island-sheet">
       <div class="island-sheet-content">
         <div class="island-overview">
@@ -2319,15 +2312,18 @@
   </section>
 </div>
 <!-- 单一菜单浮层跨越网格滚动边界，避免每张卡片都建立动画画布。 -->
-<div id="card-menu-cover" hidden data-glass-skip="" aria-hidden="true"></div>
-<div id="card-menu" role="menu" aria-label="课程操作" hidden data-glass-skip="">
+<div id="card-menu-cover" hidden="" data-glass-skip="" aria-hidden="true"></div>
+<div id="card-menu" role="menu" aria-label="课程操作" hidden="" data-glass-skip="">
   <div class="cm-glass" aria-hidden="true"></div>
   <div class="cm-items" role="none">
+    <button type="button" role="menuitem" tabindex="-1" id="card-copy-action">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>复制课程名称
+    </button>
     <button type="button" role="menuitem" tabindex="-1" id="card-edit-action">
-      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 12-12a2.1 2.1 0 0 0 0-3l-1-1a2.1 2.1 0 0 0-3 0L5 15z"/></svg>编辑课程
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 12-12a2.1 2.1 0 0 0 0-3l-1-1a2.1 2.1 0 0 0-3 0L5 15z"></path></svg>编辑课程
     </button>
     <button type="button" role="menuitem" tabindex="-1" id="card-delete-action">
-      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 6l.9 13a2 2 0 0 0 2 2h6.2a2 2 0 0 0 2-2L18 6M10 10v7m4-7v7"/></svg>删除课程
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 6l.9 13a2 2 0 0 0 2 2h6.2a2 2 0 0 0 2-2L18 6M10 10v7m4-7v7"></path></svg>删除课程
     </button>
   </div>
 </div>
@@ -2335,12 +2331,12 @@
 <dialog id="edit-course-dialog" class="planner-dialog" aria-labelledby="edit-course-title" data-glass-skip="">
   <div class="dialog-dim" aria-hidden="true"></div>
   <div class="dialog-stage">
-    <form class="dialog-pane" id="edit-course-form" novalidate>
-      <h2 id="edit-course-title" tabindex="-1" autofocus>编辑课程</h2>
+    <form class="dialog-pane" id="edit-course-form" novalidate="">
+      <h2 id="edit-course-title" tabindex="-1" autofocus="">编辑课程</h2>
       <div class="ce-body">
         <div class="ce-field">
           <label for="edit-name">课程名称</label>
-          <input id="edit-name" class="ce-input" type="text" maxlength="25" placeholder="请输入课程名称" enterkeyhint="done" autocomplete="off" required>
+          <input id="edit-name" class="ce-input" type="text" maxlength="25" placeholder="请输入课程名称" enterkeyhint="done" autocomplete="off" required="">
         </div>
         <fieldset class="ce-field">
           <legend>课程大类</legend>
@@ -2362,7 +2358,7 @@
             <label for="edit-credit">学分</label>
             <div class="ce-step">
               <button type="button" id="edit-minus" data-step="-0.5" aria-label="减少 0.5 学分">−</button>
-              <input id="edit-credit" type="number" inputmode="decimal" min="0" step="0.01" required>
+              <input id="edit-credit" type="number" inputmode="decimal" min="0" step="0.01" required="">
               <button type="button" id="edit-plus" data-step="0.5" aria-label="增加 0.5 学分">+</button>
             </div>
           </div>
@@ -2387,9 +2383,9 @@
         </fieldset>
       </div>
       <div class="ce-footer">
-        <p id="edit-error" role="alert" hidden></p>
+        <p id="edit-error" role="alert" hidden=""></p>
         <div class="dialog-actions">
-          <button type="button" id="edit-cancel" data-cancel>放弃编辑</button>
+          <button type="button" id="edit-cancel" data-cancel="">放弃编辑</button>
           <button type="submit" id="edit-apply" class="dialog-primary">应用</button>
         </div>
       </div>
@@ -2404,7 +2400,7 @@
       <h2 id="delete-course-title">删除课程？</h2>
       <p id="delete-course-text"></p>
       <div class="dialog-actions">
-        <button type="button" id="delete-cancel" data-cancel autofocus>取消</button>
+        <button type="button" id="delete-cancel" data-cancel="" autofocus="">取消</button>
         <button type="button" id="delete-apply" class="dialog-primary">删除课程</button>
       </div>
     </div>
@@ -2417,14 +2413,14 @@
     <div class="dialog-pane">
       <h2 id="search-public-title">搜索公共基础课</h2>
       <div class="course-search">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.15 5.15"/></svg>
-        <input type="search" id="search-public" placeholder="输入课程名称" aria-label="搜索公共基础课" aria-controls="body-public" aria-describedby="search-public-count" autocomplete="off" spellcheck="false" enterkeyhint="search" autofocus>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"></circle><path d="m16 16 5.15 5.15"></path></svg>
+        <input type="search" id="search-public" placeholder="输入课程名称" aria-label="搜索公共基础课" aria-controls="body-public" aria-describedby="search-public-count" autocomplete="off" spellcheck="false" enterkeyhint="search" autofocus="">
         <span id="search-public-count" class="search-count" role="status" aria-live="polite" aria-atomic="true"></span>
-        <button type="button" class="search-clear" aria-label="清除公共基础课搜索" hidden>×</button>
+        <button type="button" class="search-clear" aria-label="清除公共基础课搜索" hidden="">×</button>
       </div>
       <div id="search-public-results" class="search-results" role="group" aria-label="匹配课程"></div>
       <div class="dialog-actions">
-        <button type="button" id="search-public-cancel" data-cancel data-glass-host="" data-glass-isolated="">取消</button>
+        <button type="button" id="search-public-cancel" data-cancel="" data-glass-host="" data-glass-isolated="">取消</button>
         <button type="button" id="search-public-apply" class="dialog-primary">查看结果</button>
       </div>
     </div>
@@ -2437,14 +2433,14 @@
     <div class="dialog-pane">
       <h2 id="search-major-title">搜索专业课</h2>
       <div class="course-search">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.15 5.15"/></svg>
-        <input type="search" id="search-major" placeholder="输入课程名称" aria-label="搜索专业课" aria-controls="body-major" aria-describedby="search-major-count" autocomplete="off" spellcheck="false" enterkeyhint="search" autofocus>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"></circle><path d="m16 16 5.15 5.15"></path></svg>
+        <input type="search" id="search-major" placeholder="输入课程名称" aria-label="搜索专业课" aria-controls="body-major" aria-describedby="search-major-count" autocomplete="off" spellcheck="false" enterkeyhint="search" autofocus="">
         <span id="search-major-count" class="search-count" role="status" aria-live="polite" aria-atomic="true"></span>
-        <button type="button" class="search-clear" aria-label="清除专业课搜索" hidden>×</button>
+        <button type="button" class="search-clear" aria-label="清除专业课搜索" hidden="">×</button>
       </div>
       <div id="search-major-results" class="search-results" role="group" aria-label="匹配课程"></div>
       <div class="dialog-actions">
-        <button type="button" id="search-major-cancel" data-cancel data-glass-host="" data-glass-isolated="">取消</button>
+        <button type="button" id="search-major-cancel" data-cancel="" data-glass-host="" data-glass-isolated="">取消</button>
         <button type="button" id="search-major-apply" class="dialog-primary">查看结果</button>
       </div>
     </div>
@@ -2454,22 +2450,22 @@
 <dialog class="planner-dialog" id="custom-filter-dialog" aria-labelledby="custom-filter-title" aria-describedby="custom-filter-help" data-glass-skip="">
   <div class="dialog-dim" aria-hidden="true"></div>
   <div class="dialog-stage">
-    <form class="dialog-pane" id="custom-filter-form" novalidate autocomplete="off">
+    <form class="dialog-pane" id="custom-filter-form" novalidate="" autocomplete="off">
       <h2 id="custom-filter-title">自定义筛选器</h2>
       <p id="custom-filter-help">按课名或标签筛选选修课，不影响已选课程。</p>
       <div class="ce-body">
         <div class="ce-segment" role="radiogroup" aria-label="筛选方式">
-          <label><input type="radio" name="keyword-mode" value="include" checked><span>只看</span></label>
+          <label><input type="radio" name="keyword-mode" value="include" checked=""><span>只看</span></label>
           <label><input type="radio" name="keyword-mode" value="exclude"><span>排除</span></label>
         </div>
         <div class="keyword-entry">
-          <input class="ce-input" type="text" id="filter-keyword" placeholder="关键词，如「设计」" aria-label="筛选关键词" aria-describedby="keyword-error" autofocus enterkeyhint="done" spellcheck="false">
+          <input class="ce-input" type="text" id="filter-keyword" placeholder="关键词，如「设计」" aria-label="筛选关键词" aria-describedby="keyword-error" autofocus="" enterkeyhint="done" spellcheck="false">
           <button type="button" id="keyword-create" data-glass-host="" data-glass-isolated="" aria-label="创建筛选器">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>创建
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg>创建
           </button>
         </div>
-        <p id="keyword-error" role="alert" hidden></p>
-        <div class="keyword-selection" hidden>
+        <p id="keyword-error" role="alert" hidden=""></p>
+        <div class="keyword-selection" hidden="">
           <div class="keyword-heading"><strong>我的筛选器</strong><span>点按切换开关</span></div>
           <div id="keyword-drafts" role="group" aria-label="待应用的筛选器"></div>
         </div>
@@ -2479,7 +2475,7 @@
         </div>
       </div>
       <div class="dialog-actions">
-        <button type="button" id="custom-filter-cancel" data-cancel data-glass-host="" data-glass-isolated="">放弃</button>
+        <button type="button" id="custom-filter-cancel" data-cancel="" data-glass-host="" data-glass-isolated="">放弃</button>
         <button type="submit" class="dialog-primary" id="custom-filter-apply">应用</button>
       </div>
     </form>
@@ -2489,13 +2485,13 @@
 <dialog class="planner-dialog" id="edit-plan-dialog" aria-labelledby="edit-plan-title" data-glass-skip="">
   <div class="dialog-dim" aria-hidden="true"></div>
   <div class="dialog-stage">
-    <form class="dialog-pane" id="edit-plan-form" novalidate autocomplete="off">
+    <form class="dialog-pane" id="edit-plan-form" novalidate="" autocomplete="off">
       <h2 id="edit-plan-title">编辑专业信息</h2>
       <div class="ce-body plan-fields">
         <div class="ce-field">
           <label for="plan-name">专业名称</label>
-          <input class="ce-input" type="text" id="plan-name" required autofocus aria-describedby="plan-name-error" placeholder="请输入专业名称">
-          <p id="plan-name-error" role="alert" hidden>请输入专业名称。</p>
+          <input class="ce-input" type="text" id="plan-name" required="" autofocus="" aria-describedby="plan-name-error" placeholder="请输入专业名称">
+          <p id="plan-name-error" role="alert" hidden="">请输入专业名称。</p>
         </div>
         <div class="ce-field">
           <label for="plan-subtitle">副标题<small>选填</small></label>
@@ -2503,7 +2499,7 @@
         </div>
       </div>
       <div class="dialog-actions">
-        <button type="button" id="edit-plan-cancel" data-cancel data-glass-host="" data-glass-isolated="">取消</button>
+        <button type="button" id="edit-plan-cancel" data-cancel="" data-glass-host="" data-glass-isolated="">取消</button>
         <button type="submit" id="edit-plan-apply" class="dialog-primary">修改</button>
       </div>
     </form>
@@ -2518,7 +2514,7 @@
       <p id="delete-all-desc"></p>
       <p id="delete-all-recovery"><strong>如果误删，可以直接刷新页面。</strong>刷新后将恢复到打开此文件时的状态，未导出的修改也会丢失。</p>
       <div class="dialog-actions reset-confirm-actions">
-        <button type="button" id="delete-all-cancel" data-cancel data-glass-host="" data-glass-isolated="" autofocus>取消</button>
+        <button type="button" id="delete-all-cancel" data-cancel="" data-glass-host="" data-glass-isolated="" autofocus="">取消</button>
         <button type="button" id="delete-all-apply" class="dialog-primary">确认删除</button>
       </div>
     </div>
@@ -2532,7 +2528,7 @@
       <h2 id="reset-confirm-title">确认重置全部选课？</h2>
       <p id="reset-confirm-desc">公共基础课和专业课中已选的选修课都会退回选课池。</p>
       <div class="dialog-actions reset-confirm-actions">
-        <button type="button" id="reset-confirm-cancel" data-cancel data-glass-host="" data-glass-isolated="" autofocus>取消</button>
+        <button type="button" id="reset-confirm-cancel" data-cancel="" data-glass-host="" data-glass-isolated="" autofocus="">取消</button>
         <button type="button" id="reset-confirm-apply" class="dialog-primary">确认重置</button>
       </div>
     </div>
@@ -2546,7 +2542,7 @@
       <h2 id="share-fallback-title">暂时无法打开分享</h2>
       <p id="share-fallback-desc">你可以先下载当前选课方案，再从手机的文件管理器中分享这个 HTML 文件。</p>
       <div class="dialog-actions">
-        <button type="button" id="share-cancel" data-cancel data-glass-host="" data-glass-isolated="" autofocus>取消</button>
+        <button type="button" id="share-cancel" data-cancel="" data-glass-host="" data-glass-isolated="" autofocus="">取消</button>
         <button type="button" id="share-download" class="dialog-primary">下载 HTML</button>
       </div>
     </div>
@@ -2562,8 +2558,8 @@
   </button>
   <button class="floating-button" id="btn-save" data-glass-host="" data-glass-isolated="" data-glass-skip="" type="button" aria-label="保存当前选课方案为 HTML" title="保存当前选课方案为 HTML">
     <svg class="save-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M5.5 3h10.2a2 2 0 0 1 1.42.59l3.3 3.3A2 2 0 0 1 21 8.3v10.2a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3Z"/>
-      <path d="M7.5 3v4.5a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3M7 21v-6.5A1.5 1.5 0 0 1 8.5 13h7a1.5 1.5 0 0 1 1.5 1.5V21"/>
+      <path d="M5.5 3h10.2a2 2 0 0 1 1.42.59l3.3 3.3A2 2 0 0 1 21 8.3v10.2a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3Z"></path>
+      <path d="M7.5 3v4.5a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3M7 21v-6.5A1.5 1.5 0 0 1 8.5 13h7a1.5 1.5 0 0 1 1.5 1.5V21"></path>
     </svg>
   </button>
 </div>
@@ -2576,17 +2572,17 @@
 <dialog class="planner-dialog no-print" id="schedule-title-dialog" aria-labelledby="schedule-editor-title" data-glass-skip="">
   <div class="dialog-dim" aria-hidden="true"></div>
   <div class="dialog-stage">
-    <form class="dialog-pane" id="schedule-title-form" novalidate autocomplete="off">
+    <form class="dialog-pane" id="schedule-title-form" novalidate="" autocomplete="off">
       <h2 id="schedule-editor-title">编辑选课表标题</h2>
       <div class="ce-body plan-fields">
         <div class="ce-field">
           <label for="schedule-title-input">选课表名称</label>
-          <input class="ce-input" id="schedule-title-input" type="text" placeholder="请输入选课表名称" required autofocus aria-describedby="schedule-title-error">
-          <p id="schedule-title-error" role="alert" hidden>请输入选课表名称。</p>
+          <input class="ce-input" id="schedule-title-input" type="text" placeholder="请输入选课表名称" required="" autofocus="" aria-describedby="schedule-title-error">
+          <p id="schedule-title-error" role="alert" hidden="">请输入选课表名称。</p>
         </div>
       </div>
       <div class="dialog-actions">
-        <button type="button" id="schedule-title-cancel" data-cancel data-glass-host="" data-glass-isolated="">取消</button>
+        <button type="button" id="schedule-title-cancel" data-cancel="" data-glass-host="" data-glass-isolated="">取消</button>
         <button type="submit" id="schedule-title-apply" class="dialog-primary">修改</button>
       </div>
     </form>
@@ -2600,8 +2596,7 @@
     <div class="schedule-titles">
       <div class="schedule-title-line">
         <h2 class="schedule-title" id="schedule-title">我的选课表</h2>
-        <button type="button" id="schedule-title-edit" class="schedule-clear-button no-print" data-glass-host="" data-glass-isolated=""
-          aria-label="编辑选课表标题" title="编辑选课表标题" aria-controls="schedule-title-dialog" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🖊️</span></button>
+        <button type="button" id="schedule-title-edit" class="schedule-clear-button no-print" data-glass-host="" data-glass-isolated="" aria-label="编辑选课表标题" title="编辑选课表标题" aria-controls="schedule-title-dialog" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🖊️</span></button>
       </div>
       <p class="schedule-sub" id="schedule-sub"></p>
     </div>
@@ -2613,8 +2608,8 @@
     </div>
     <div class="schedule-order-tools no-print">
       <button type="button" id="schedule-order-edit" class="schedule-clear-button" data-glass-host="" data-glass-isolated="" aria-pressed="false" aria-controls="schedule-table"><span id="schedule-order-label">调整顺序</span></button>
-      <button type="button" id="schedule-order-cancel" class="schedule-clear-button" data-glass-host="" data-glass-isolated="" hidden><span>取消</span></button>
-      <span id="schedule-order-hint" hidden>拖动手柄到蓝色空位，或用 ↑ ↓ 在同一学期内排序。</span>
+      <button type="button" id="schedule-order-cancel" class="schedule-clear-button" data-glass-host="" data-glass-isolated="" hidden=""><span>取消</span></button>
+      <span id="schedule-order-hint" hidden="">拖动手柄到蓝色空位，或用 ↑ ↓ 在同一学期内排序。</span>
       <span id="schedule-order-status" role="status" aria-live="polite"></span>
     </div>
     <div id="pdf-export-mount" class="no-print"><button class="pdf-btn" id="btn-export-pdf" type="button" title="导出为 PDF：打开打印窗口后，把「目标 / 打印机」选为「另存为 PDF」即可保存">导出 PDF</button></div>
@@ -2624,7 +2619,7 @@
   </div>
 </div>
 
-<script id="course-data">window.__ENOUGH_POINTS__={"name":"物联网应用技术（中外合办）","courses":[{"id":"05010111283","name":"智能内核与实体创造（专）","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"2"},{"id":"0501011135","name":"体能测试","cat":"public","type":"必修","attr":"公共基础课","credit":0.5,"term":"3,1,5"},{"id":"05010124921","name":"体育1","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1"},{"id":"05010124922","name":"体育2","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"2"},{"id":"05010124923","name":"体育3","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"3"},{"id":"0601010755","name":"军事技能","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1"},{"id":"0601010761","name":"劳动","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1,2,3,4"},{"id":"0601010783","name":"劳动专题教育","cat":"public","type":"必修","attr":"公共基础课","credit":1,"term":"1"},{"id":"0601011623","name":"大学生健康与安全教育","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"2"},{"id":"0601012110","name":"军事理论","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"2"},{"id":"0701016430","name":"人工智能导论","cat":"public","type":"必修","attr":"公共基础课","credit":3.5,"term":"2"},{"id":"0701017611","name":"计算机学术技能（全英文）","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1"},{"id":"10010111115","name":"毛泽东思想和中国特色社会主义理论体系概论","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"3"},{"id":"10010111116","name":"思想道德与法治","cat":"public","type":"必修","attr":"公共基础课","credit":3,"term":"1"},{"id":"10010111117","name":"习近平新时代中国特色社会主义思想概论","cat":"public","type":"必修","attr":"公共基础课","credit":3,"term":"4"},{"id":"10010111263","name":"形势与政策1","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"1"},{"id":"10010111264","name":"形势与政策2","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"2"},{"id":"10010111265","name":"形势与政策3","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"3"},{"id":"10010111266","name":"形势与政策4","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"4"},{"id":"10010111267","name":"形势与政策5","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"5"},{"id":"10010111273","name":"国家安全教育","cat":"public","type":"必修","attr":"公共基础课","credit":1,"term":"2"},{"id":"10010112072","name":"新时代实践教育（专）","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"4"},{"id":"1101010251","name":"创新创业基础","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1"},{"id":"11010110014","name":"职业生涯发展与就业指导","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1,2,5"},{"id":"1401018436","name":"英语强化课程","cat":"public","type":"必修","attr":"公共基础课","credit":6,"term":"1,2"},{"id":"1401019481","name":"英语语言技能（全英文）","cat":"public","type":"必修","attr":"公共基础课","credit":4,"term":"1,2"},{"id":"0101018854","name":"岗位实习","cat":"major","type":"必修","attr":"专业综合技能（含实践）课","credit":24,"term":"5,6"},{"id":"0301016567","name":"PCB设计与制作","cat":"major","type":"必修","attr":"专业核心课","credit":2,"term":"2"},{"id":"0701014613","name":"毕业设计","cat":"major","type":"必修","attr":"专业综合技能（含实践）课","credit":4,"term":"5"},{"id":"0701016134","name":"传感网应用开发","cat":"major","type":"必修","attr":"专业核心课","credit":6,"term":"4"},{"id":"0701017610","name":"LSEPIs法律、社会、道德与专业 （全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":2,"term":"4"},{"id":"0701017614","name":"Java程序设计（全英文）","cat":"major","type":"必修","attr":"专业核心课","credit":4,"term":"1"},{"id":"0701017618","name":"数据结构（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":4,"term":"2"},{"id":"0701017621","name":"单片机应用","cat":"major","type":"必修","attr":"专业核心课","credit":4,"term":"3"},{"id":"0701019488","name":"数据库原理（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":4,"term":"3"},{"id":"1401019229","name":"Linux操作系统（全英文）","cat":"major","type":"必修","attr":"专业核心课","credit":3,"term":"1"},{"id":"1401019230","name":"计算机系统基础（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":3,"term":"1"},{"id":"1401019231","name":"数据分析（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":3,"term":"3"},{"id":"1401019234","name":"传感器技术及应用（全英文）","cat":"major","type":"必修","attr":"专业核心课","credit":2,"term":"4"},{"id":"1401019236","name":"计算机网络基础（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":3,"term":"2"},{"id":"1401019237","name":"物联网操作系统（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":2,"term":"3"},{"id":"1401019485","name":"电子技术","cat":"major","type":"必修","attr":"专业核心课","credit":4,"term":"1"},{"id":"0302016592","name":"企业订单班课程（初级）","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"3"},{"id":"0302016594","name":"企业订单班课程（中级）","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"4"},{"id":"07010110110","name":"智能体应用开发","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"3"},{"id":"0701017622","name":"android应用开发（全英文）","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"0702015562","name":"物联网测试","cat":"major","type":"选修","attr":"专业拓展课","credit":2,"term":"4"},{"id":"0702015572","name":"物联网应用项目设计与分析","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"0702016985","name":"无人机操作与编程技术","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"0702017016","name":"企业定制课程(综合)","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"4"},{"id":"0702017038","name":"嵌入式系统设计","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"0702017163","name":"综合设计项目课程","cat":"major","type":"选修","attr":"专业拓展课","credit":2,"term":"5"},{"id":"0702017509","name":"Python程序设计","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"3"},{"id":"0702017625","name":"专业数学强化训练","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"5"},{"id":"0702017626","name":"QT应用开发","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"4"},{"id":"0702017630","name":"专业核心知＆技能强化训练","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"5"},{"id":"1401019232","name":"软件工程（全英文）","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"4"},{"id":"1401019235","name":"新一代信息技术（全英文）","cat":"major","type":"选修","attr":"专业拓展课","credit":2,"term":"2"},{"id":"14020110806","name":"物联网服务器平台开发","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"14020110807","name":"Linux C程序设计","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"2"},{"id":"1402019238","name":"嵌入式边缘计算软硬件开发技术及实践","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"3"},{"id":"1402019239","name":"企业订制模块课（自动驾驶技术及应用）","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"1402019480","name":"学术英语（全英文）","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"3,4"},{"id":"manual-mwktnr4d-b5yavkvs","name":"其他选修（合计）","credit":10,"cat":"public","type":"选修","term":"1","attr":"手动添加","custom":true,"poolAdded":true}],"goal":{"total":148,"elective":25,"public":{"title":"公共基础课（专科）","target":59,"courseCount":26,"reqTarget":49,"elecTarget":10},"major":{"title":"专业课","target":89,"reqCount":16,"reqCredits":74,"reqTarget":74,"elecTarget":15}},"place":{"1101010251":"public","1401018436":"public","1401019229":"major","1401019230":"major","1401019231":"major","1401019232":"pool","1401019234":"major","1401019235":"pool","1401019236":"major","1401019237":"major","1401019481":"public","1401019485":"major","1402019238":"pool","1402019239":"pool","1402019480":"pool","05010111283":"public","0501011135":"public","05010124921":"public","05010124922":"public","05010124923":"public","0601010755":"public","0601010761":"public","0601010783":"public","0601011623":"public","0601012110":"public","0701016430":"public","0701017611":"public","10010111115":"public","10010111116":"public","10010111117":"public","10010111263":"public","10010111264":"public","10010111265":"public","10010111266":"public","10010111267":"public","10010111273":"public","10010112072":"public","11010110014":"public","0101018854":"major","0301016567":"major","0701014613":"major","0701016134":"major","0701017610":"major","0701017614":"major","0701017618":"major","0701017621":"major","0701019488":"major","0302016592":"pool","0302016594":"pool","07010110110":"pool","0701017622":"pool","0702015562":"pool","0702015572":"pool","0702016985":"pool","0702017016":"pool","0702017038":"pool","0702017163":"pool","0702017509":"pool","0702017625":"pool","0702017626":"pool","0702017630":"pool","14020110806":"pool","14020110807":"pool","manual-mwktnr4d-b5yavkvs":"pool"},"filters":{"english":false,"company":false},"initialTargets":{"public":{"req":49,"elec":10},"major":{"req":74,"elec":15}},"offline":true};</script><script id="schedule-slide-component">
+<script id="course-data">window.__ENOUGH_POINTS__={"name":"物联网应用技术（中外合办）","subtitle":"选课规划表","scheduleTitle":"我的选课表","courses":[{"id":"05010111283","name":"智能内核与实体创造（专）","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"2"},{"id":"0501011135","name":"体能测试","cat":"public","type":"必修","attr":"公共基础课","credit":0.5,"term":"3,1,5"},{"id":"05010124921","name":"体育1","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1"},{"id":"05010124922","name":"体育2","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"2"},{"id":"05010124923","name":"体育3","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"3"},{"id":"0601010755","name":"军事技能","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1"},{"id":"0601010761","name":"劳动","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1,2,3,4"},{"id":"0601010783","name":"劳动专题教育","cat":"public","type":"必修","attr":"公共基础课","credit":1,"term":"1"},{"id":"0601011623","name":"大学生健康与安全教育","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"2"},{"id":"0601012110","name":"军事理论","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"2"},{"id":"0701016430","name":"人工智能导论","cat":"public","type":"必修","attr":"公共基础课","credit":3.5,"term":"2"},{"id":"0701017611","name":"计算机学术技能（全英文）","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1"},{"id":"10010111115","name":"毛泽东思想和中国特色社会主义理论体系概论","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"3"},{"id":"10010111116","name":"思想道德与法治","cat":"public","type":"必修","attr":"公共基础课","credit":3,"term":"1"},{"id":"10010111117","name":"习近平新时代中国特色社会主义思想概论","cat":"public","type":"必修","attr":"公共基础课","credit":3,"term":"4"},{"id":"10010111263","name":"形势与政策1","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"1"},{"id":"10010111264","name":"形势与政策2","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"2"},{"id":"10010111265","name":"形势与政策3","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"3"},{"id":"10010111266","name":"形势与政策4","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"4"},{"id":"10010111267","name":"形势与政策5","cat":"public","type":"必修","attr":"公共基础课","credit":0.2,"term":"5"},{"id":"10010111273","name":"国家安全教育","cat":"public","type":"必修","attr":"公共基础课","credit":1,"term":"2"},{"id":"10010112072","name":"新时代实践教育（专）","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"4"},{"id":"1101010251","name":"创新创业基础","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1"},{"id":"11010110014","name":"职业生涯发展与就业指导","cat":"public","type":"必修","attr":"公共基础课","credit":2,"term":"1,2,5"},{"id":"1401018436","name":"英语强化课程","cat":"public","type":"必修","attr":"公共基础课","credit":6,"term":"1,2"},{"id":"1401019481","name":"英语语言技能（全英文）","cat":"public","type":"必修","attr":"公共基础课","credit":4,"term":"1,2"},{"id":"0101018854","name":"岗位实习","cat":"major","type":"必修","attr":"专业综合技能（含实践）课","credit":24,"term":"5,6"},{"id":"0301016567","name":"PCB设计与制作","cat":"major","type":"必修","attr":"专业核心课","credit":2,"term":"2"},{"id":"0701014613","name":"毕业设计","cat":"major","type":"必修","attr":"专业综合技能（含实践）课","credit":4,"term":"5"},{"id":"0701016134","name":"传感网应用开发","cat":"major","type":"必修","attr":"专业核心课","credit":6,"term":"4"},{"id":"0701017610","name":"LSEPIs法律、社会、道德与专业 （全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":2,"term":"4"},{"id":"0701017614","name":"Java程序设计（全英文）","cat":"major","type":"必修","attr":"专业核心课","credit":4,"term":"1"},{"id":"0701017618","name":"数据结构（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":4,"term":"2"},{"id":"0701017621","name":"单片机应用","cat":"major","type":"必修","attr":"专业核心课","credit":4,"term":"3"},{"id":"0701019488","name":"数据库原理（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":4,"term":"3"},{"id":"1401019229","name":"Linux操作系统（全英文）","cat":"major","type":"必修","attr":"专业核心课","credit":3,"term":"1"},{"id":"1401019230","name":"计算机系统基础（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":3,"term":"1"},{"id":"1401019231","name":"数据分析（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":3,"term":"3"},{"id":"1401019234","name":"传感器技术及应用（全英文）","cat":"major","type":"必修","attr":"专业核心课","credit":2,"term":"4"},{"id":"1401019236","name":"计算机网络基础（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":3,"term":"2"},{"id":"1401019237","name":"物联网操作系统（全英文）","cat":"major","type":"必修","attr":"专业群平台课（专业基础课）","credit":2,"term":"3"},{"id":"1401019485","name":"电子技术","cat":"major","type":"必修","attr":"专业核心课","credit":4,"term":"1"},{"id":"0302016592","name":"企业订单班课程（初级）","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"3"},{"id":"0302016594","name":"企业订单班课程（中级）","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"4"},{"id":"07010110110","name":"智能体应用开发","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"3"},{"id":"0701017622","name":"android应用开发（全英文）","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"0702015562","name":"物联网测试","cat":"major","type":"选修","attr":"专业拓展课","credit":2,"term":"4"},{"id":"0702015572","name":"物联网应用项目设计与分析","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"0702016985","name":"无人机操作与编程技术","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"0702017016","name":"企业定制课程(综合)","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"4"},{"id":"0702017038","name":"嵌入式系统设计","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"0702017163","name":"综合设计项目课程","cat":"major","type":"选修","attr":"专业拓展课","credit":2,"term":"5"},{"id":"0702017509","name":"Python程序设计","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"3"},{"id":"0702017625","name":"专业数学强化训练","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"5"},{"id":"0702017626","name":"QT应用开发","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"4"},{"id":"0702017630","name":"专业核心知＆技能强化训练","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"5"},{"id":"1401019232","name":"软件工程（全英文）","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"4"},{"id":"1401019235","name":"新一代信息技术（全英文）","cat":"major","type":"选修","attr":"专业拓展课","credit":2,"term":"2"},{"id":"14020110806","name":"物联网服务器平台开发","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"14020110807","name":"Linux C程序设计","cat":"major","type":"选修","attr":"专业拓展课","credit":3,"term":"2"},{"id":"1402019238","name":"嵌入式边缘计算软硬件开发技术及实践","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"3"},{"id":"1402019239","name":"企业订制模块课（自动驾驶技术及应用）","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"5"},{"id":"1402019480","name":"学术英语（全英文）","cat":"major","type":"选修","attr":"专业拓展课","credit":4,"term":"3,4"},{"id":"manual-mwktnr4d-b5yavkvs","name":"其他选修（合计）","credit":10,"cat":"public","type":"选修","term":"1","attr":"手动添加","custom":true,"poolAdded":true}],"goal":{"total":148,"elective":25,"public":{"title":"公共基础课（专科）","target":59,"courseCount":26,"reqTarget":49,"elecTarget":10},"major":{"title":"专业课","target":89,"reqCount":16,"reqCredits":74,"reqTarget":74,"elecTarget":15},"electiveLimit":3},"extraTerms":[],"place":{"1101010251":"public","1401018436":"public","1401019229":"major","1401019230":"major","1401019231":"major","1401019232":"pool","1401019234":"major","1401019235":"pool","1401019236":"major","1401019237":"major","1401019481":"public","1401019485":"major","1402019238":"pool","1402019239":"pool","1402019480":"pool","05010111283":"public","0501011135":"public","05010124921":"public","05010124922":"public","05010124923":"public","0601010755":"public","0601010761":"public","0601010783":"public","0601011623":"public","0601012110":"public","0701016430":"public","0701017611":"public","10010111115":"public","10010111116":"public","10010111117":"public","10010111263":"public","10010111264":"public","10010111265":"public","10010111266":"public","10010111267":"public","10010111273":"public","10010112072":"public","11010110014":"public","0101018854":"major","0301016567":"major","0701014613":"major","0701016134":"major","0701017610":"major","0701017614":"major","0701017618":"major","0701017621":"major","0701019488":"major","0302016592":"pool","0302016594":"pool","07010110110":"pool","0701017622":"pool","0702015562":"pool","0702015572":"pool","0702016985":"pool","0702017016":"pool","0702017038":"pool","0702017163":"pool","0702017509":"pool","0702017625":"pool","0702017626":"pool","0702017630":"pool","14020110806":"pool","14020110807":"pool","manual-mwktnr4d-b5yavkvs":"pool"},"filters":{"english":false,"company":false},"customFilters":[],"scheduleOrder":{},"initialTargets":{"public":{"req":49,"elec":10},"major":{"req":74,"elec":15},"electiveLimit":3},"offline":true};</script><script id="schedule-slide-component">
 /*
 UI SDK core and React
 
@@ -6483,6 +6478,7 @@ function render({targetsApplied=false,from=null,drop=null,editId=null}={}){
   const moved=lastMovedId;
   lastMovedId=null;
   courseMotion.finish(transfer,moved,edit);
+  syncPlanDirty();
 }
 
 /* 渲染一个类别框；返回实际渲染出的卡片张数（多学期课程会拆成多张） */
@@ -6948,20 +6944,50 @@ const courseMenus=(()=>{
     button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(card,button,course);});
     button.addEventListener('keydown',e=>{
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-        e.preventDefault();open(card,button,course,e.key==='ArrowUp'?1:0);
+        e.preventDefault();open(card,button,course,e.key==='ArrowUp'?items.length-1:0);
       }
     });
   }
+  function copyCourseName(name){
+    if(!name) return;
+    const fallback=()=>{
+      const input=document.createElement('textarea');
+      input.value=name;
+      input.style.cssText='position:fixed;top:0;left:-9999px;opacity:0;';
+      document.body.append(input);
+      input.focus({preventScroll:true});
+      input.select();
+      let ok=false;
+      try{ ok=document.execCommand('copy'); }catch{}
+      input.remove();
+      toast(ok?`已复制课程名称：《${name}》`:'复制失败，请检查浏览器剪贴板权限',!ok);
+    };
+    if(navigator.clipboard?.writeText){
+      navigator.clipboard.writeText(name).then(
+        ()=>toast(`已复制课程名称：《${name}》`),
+        fallback
+      );
+    }else{
+      fallback();
+    }
+  }
   cover.addEventListener('click',()=>close());
-  items[0].addEventListener('click',()=>close('edit'));
-  items[1].addEventListener('click',()=>close('delete'));
+  $('card-copy-action').addEventListener('click',()=>{
+    const name=owner?.course?.name;
+    close();
+    copyCourseName(name);
+  });
+  $('card-edit-action').addEventListener('click',()=>close('edit'));
+  $('card-delete-action').addEventListener('click',()=>close('delete'));
   menu.addEventListener('keydown',event=>{
     if(!owner) return;
     const k=event.key;
     if(k==='Escape'||k==='Tab'){event.preventDefault();event.stopPropagation();close();return;}
     if(!['ArrowUp','ArrowDown','Home','End'].includes(k)) return;
     event.preventDefault();
-    items[k==='Home'?0:k==='End'?1:document.activeElement===items[0]?1:0].focus({preventScroll:true});
+    const cur=items.indexOf(document.activeElement);
+    const next=k==='Home'?0:k==='End'?items.length-1:k==='ArrowDown'?(cur+1)%items.length:(cur-1+items.length)%items.length;
+    items[next].focus({preventScroll:true});
   });
   function interrupt(){
     if(!owner||action) return;
@@ -8852,6 +8878,30 @@ function applyGoal(){
 }
 
 /* 导出独立 HTML，Excel 文本不能成为脚本或 HTML 标签。 */
+let planDirty = false;
+let savedPlanSnapshot = '';
+function planStateSnapshot(){
+  return JSON.stringify({
+    name: PLAN_NAME, subtitle: PLAN_SUBTITLE, scheduleTitle: SCHEDULE_TITLE, courses: COURSES, goal: GOAL, extraTerms: [...extraTerms],
+    place: PLACE, filters: FILTER_ON, customFilters, scheduleOrder: Object.fromEntries(scheduleOrder), initialTargets: INITIAL_TARGETS
+  });
+}
+function syncPlanDirty(){
+  planDirty = savedPlanSnapshot !== '' && planStateSnapshot() !== savedPlanSnapshot;
+  document.documentElement.dataset.dirty = planDirty ? 'true' : 'false';
+  return planDirty;
+}
+function markPlanSaved(){
+  savedPlanSnapshot = planStateSnapshot();
+  planDirty = false;
+  document.documentElement.dataset.dirty = 'false';
+}
+window.addEventListener('beforeunload', event => {
+  if (!syncPlanDirty()) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
+
 function buildPlanExport(){
   const page = new DOMParser().parseFromString(EXPORT_TEMPLATE, 'text/html');
   renderPlanHeading(page);
@@ -8876,6 +8926,7 @@ function exportCurrentHTML(){
     link.href = url;
     link.download = name;
     document.body.appendChild(link);
+    markPlanSaved();
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
@@ -8929,6 +8980,7 @@ function setupFloatingSave(button,pulse){
         return;
       }
       await navigator.share(payload);
+      markPlanSaved();
     }catch(error){
       // 关闭系统分享面板时保持原样。
       if(error?.name!=='AbortError') dismiss.present();
@@ -9336,6 +9388,7 @@ setupEditors();
 setupFieldBounce();
 render();
 rollingNumbers.start();
+markPlanSaved();
 if (INJECTED?.offline){
   const error = electiveLimitError();
   if (error) toast(error, true);
